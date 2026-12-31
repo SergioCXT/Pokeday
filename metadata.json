@@ -1,0 +1,6 @@
+{
+  "name": "POKEDAY",
+  "description": "Retro daily Pokémon quiz with all 1,025 Pokémon across 9 generations: Classic, Silhouette, and Daily Trivia.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
