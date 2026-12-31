@@ -29,6 +29,15 @@ export function getAdConfig(): {
   };
 }
 
+export const ADSTERRA_CONFIG = {
+  nativeContainerId: 'container-cb152666bbf6017932910b7b9e103376',
+  nativeScriptSrc: 'https://bauval.org/21/cb152666bbf6017932910b7b9e103376',
+  banner728Key: '96f2e461e2c1daeae531901d9c338048',
+  banner728ScriptSrc: 'https://bauval.org/22/96f2e461e2c1daeae531901d9c338048',
+  banner728Width: 728,
+  banner728Height: 90,
+} as const;
+
 export function loadAdConsent(): AdConsentState {
   if (typeof window === 'undefined') return null;
   try {
