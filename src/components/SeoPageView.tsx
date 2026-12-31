@@ -11,7 +11,7 @@ import { POKEMON_LIST } from '../data/pokemonData';
 import { getLocalizedPokemonMeta, getTypeLabel } from '../i18n/pokemonLabels';
 import { useI18n } from '../i18n/I18nContext';
 import { ModeId } from '../types/quiz';
-import { ROUTE_PATHS, RouteId, getGenerationFromRoute } from '../utils/seo';
+import { ROUTE_PATHS, RouteId, getGenerationFromRoute, withBase } from '../utils/seo';
 import { PokemonVisual } from './PokemonVisual';
 
 interface SeoPageViewProps {
@@ -47,7 +47,7 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
                   <span className="text-[#1c1b18] font-bold">{crumb.name}</span>
                 ) : (
                   <a
-                    href={crumb.path}
+                    href={withBase(crumb.path)}
                     onClick={(e) => handleLink(e, crumb.path)}
                     className="hover:text-[#c82323] underline decoration-[#1c1b18]/30 underline-offset-2"
                   >
@@ -141,7 +141,7 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
                 <span>{es ? 'Jugar Trivia de hoy' : 'Play Today’s Trivia'}</span>
               </button>
               <a
-                href={ROUTE_PATHS['preguntas-pokemon']}
+                href={withBase(ROUTE_PATHS['preguntas-pokemon'])}
                 onClick={(e) => handleLink(e, ROUTE_PATHS['preguntas-pokemon'])}
                 className="retro-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-[#fbf8ee] text-[#1c1b18] text-xs font-bold"
               >
@@ -435,7 +435,7 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
               <div className="pt-4 border-t-2 border-dashed border-[#1c1b18]/20 flex items-center justify-between gap-4 text-xs font-mono font-bold">
                 {prevGen ? (
                   <a
-                    href={ROUTE_PATHS[`gen-${prevGen}` as Exclude<RouteId, 'not-found'>]}
+                    href={withBase(ROUTE_PATHS[`gen-${prevGen}` as Exclude<RouteId, 'not-found'>])}
                     onClick={(e) =>
                       handleLink(e, ROUTE_PATHS[`gen-${prevGen}` as Exclude<RouteId, 'not-found'>])
                     }
@@ -449,7 +449,7 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
                 )}
                 {nextGen && (
                   <a
-                    href={ROUTE_PATHS[`gen-${nextGen}` as Exclude<RouteId, 'not-found'>]}
+                    href={withBase(ROUTE_PATHS[`gen-${nextGen}` as Exclude<RouteId, 'not-found'>])}
                     onClick={(e) =>
                       handleLink(e, ROUTE_PATHS[`gen-${nextGen}` as Exclude<RouteId, 'not-found'>])
                     }

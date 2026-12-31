@@ -312,7 +312,7 @@ export function ClassicMode({
 
         <div className="lg:col-span-5 relative min-h-[190px] lg:min-h-0 bg-[#e8e2d0] border-t-2 lg:border-t-0 lg:border-l-2 border-[#1c1b18] overflow-hidden">
           <img
-            src="/src/assets/images/retro_pokedex_hero_1798616583053.jpg"
+            src={`${import.meta.env.BASE_URL}src/assets/images/retro_pokedex_hero_1798616583053.jpg`}
             alt="Retro handheld Pokémon quiz encyclopedia with red frame and classic LCD screen"
             width={1200}
             height={675}

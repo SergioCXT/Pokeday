@@ -250,7 +250,7 @@ export function SilhouetteMode({
         <section className="lg:col-span-6 retro-card rounded-md p-4 bg-[#8a8e75] flex flex-col justify-between gap-3">
           <div className="relative lcd-screen rounded-sm min-h-[320px] flex flex-col items-center justify-center p-5 overflow-hidden">
             <img
-              src="/src/assets/images/retro_lcd_stage_1798616583481.jpg"
+              src={`${import.meta.env.BASE_URL}src/assets/images/retro_lcd_stage_1798616583481.jpg`}
               alt="Retro LCD scanner grid"
               referrerPolicy="no-referrer"
               className="absolute inset-0 w-full h-full object-cover opacity-90"

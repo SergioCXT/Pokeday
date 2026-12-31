@@ -2,7 +2,7 @@ import { BookOpen, ChevronDown, Compass, HelpCircle } from 'lucide-react';
 import { GENERATION_COUNTS } from '../data/pokemonData';
 import { GENERATION_EDITOR_DATA, getHomeSeoContent, isSpanish } from '../data/seoContent';
 import { useI18n } from '../i18n/I18nContext';
-import { ROUTE_PATHS, RouteId } from '../utils/seo';
+import { ROUTE_PATHS, RouteId, withBase } from '../utils/seo';
 
 interface HomeSeoContentProps {
   onNavigate: (path: string) => void;
@@ -82,7 +82,7 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
               {mainLinks.map((item) => (
                 <li key={item.path}>
                   <a
-                    href={item.path}
+                    href={withBase(item.path)}
                     onClick={(e) => handleLinkClick(e, item.path)}
                     className="inline-flex items-center text-[#1c1b18] hover:text-[#c82323] underline decoration-[#1c1b18]/30 hover:decoration-[#c82323] underline-offset-4 transition-colors"
                   >
@@ -107,7 +107,7 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
                 return (
                   <li key={ed.gen}>
                     <a
-                      href={path}
+                      href={withBase(path)}
                       onClick={(e) => handleLinkClick(e, path)}
                       className="flex flex-col rounded-sm border-2 border-[#1c1b18] bg-[#fbf8ee] hover:bg-[#f4a216]/25 px-3 py-2 transition-colors"
                     >

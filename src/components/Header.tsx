@@ -1,3 +1,4 @@
+import { withBase } from '../utils/seo';
 import { ModeId } from '../types/quiz';
 import { useI18n } from '../i18n/I18nContext';
 
@@ -22,7 +23,7 @@ export function Header({ activeMode, onSelectMode, onOpenHelp }: HeaderProps) {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Single-line brand wordmark */}
         <a
-          href="/"
+          href={withBase('/')}
           onClick={(e) => {
             if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
             e.preventDefault();

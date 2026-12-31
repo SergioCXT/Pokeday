@@ -31,6 +31,7 @@ import {
   applyDocumentSeo,
   normalizePathname,
   resolveRouteFromPath,
+  withBase,
 } from './utils/seo';
 import { getRouteSeoMeta, isSpanish } from './data/seoContent';
 
@@ -56,7 +57,7 @@ export default function App() {
   const navigate = useCallback((rawPath: string) => {
     const normalized = normalizePathname(rawPath);
     if (typeof window !== 'undefined' && normalizePathname(window.location.pathname) !== normalized) {
-      window.history.pushState({}, '', normalized);
+      window.history.pushState({}, '', withBase(normalized));
     }
     setRoute(resolveRouteFromPath(normalized));
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -440,7 +441,7 @@ export default function App() {
               {footerLinks.map((item) => (
                 <a
                   key={item.path}
-                  href={item.path}
+                  href={withBase(item.path)}
                   onClick={(e) => handleFooterLink(e, item.path)}
                   className="text-[#1c1b18] hover:text-[#c82323] transition-colors"
                 >

@@ -42,8 +42,19 @@ export const ROUTE_PATHS: Record<Exclude<RouteId, 'not-found'>, string> = {
   privacidad: '/privacidad/',
 };
 
+// Subpath the site is served from ('' at the domain root, '/Pokeday' on GitHub Pages).
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+export function withBase(path: string): string {
+  return `${BASE_PATH}${path}`;
+}
+
 export function normalizePathname(pathname: string): string {
-  const clean = pathname.split('?')[0].split('#')[0].trim().toLowerCase();
+  let clean = pathname.split('?')[0].split('#')[0].trim().toLowerCase();
+  const base = BASE_PATH.toLowerCase();
+  if (base && (clean === base || clean.startsWith(`${base}/`))) {
+    clean = clean.slice(base.length);
+  }
   if (!clean || clean === '/') return '/';
   return clean.endsWith('/') ? clean : `${clean}/`;
 }
@@ -71,7 +82,7 @@ export function getCanonicalUrl(path: string): string {
     const isPreviewHost =
       window.location.hostname.includes('localhost') ||
       window.location.hostname.includes('127.0.0.1');
-    const base = isPreviewHost ? SITE_URL : window.location.origin;
+    const base = isPreviewHost ? SITE_URL : `${window.location.origin}${BASE_PATH}`;
     return `${base}${normalizePathname(path)}`;
   }
   return `${SITE_URL}${normalizePathname(path)}`;

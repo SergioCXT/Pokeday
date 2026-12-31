@@ -151,7 +151,10 @@ export default defineConfig(() => {
   const siteUrl = (process.env.VITE_SITE_URL || 'https://pok-diario.ai.studio').replace(/\/+$/, '');
   const gscVerification = (process.env.VITE_GSC_VERIFICATION || '').trim();
 
+  const base = process.env.BASE_PATH || '/';
+
   return {
+    base,
     plugins: [
       react(),
       tailwindcss(),
@@ -198,7 +201,16 @@ export default defineConfig(() => {
               `    <meta name="google-site-verification" content="${escapeHtml(gscVerification)}" />\n  </head>`
             );
           }
+          baseHtml = baseHtml.replaceAll('<a href="/', `<a href="${base}`);
           fs.writeFileSync(indexPath, baseHtml, 'utf-8');
+
+          for (const file of ['sitemap.xml', 'robots.txt']) {
+            const filePath = path.resolve(distDir, file);
+            if (fs.existsSync(filePath)) {
+              const text = fs.readFileSync(filePath, 'utf-8');
+              fs.writeFileSync(filePath, text.replaceAll('https://pok-diario.ai.studio', siteUrl), 'utf-8');
+            }
+          }
 
           const pages = buildStaticPages(__dirname, siteUrl);
           for (const page of pages) {
@@ -275,7 +287,7 @@ export default defineConfig(() => {
         <p>${escapeHtml(page.body)}</p>
         <p><a href="/">Back to POKEDAY Daily Pokémon Quiz</a> · <a href="/guias-pokemon/">Guides</a> · <a href="/preguntas-pokemon/">Q&amp;A</a></p>
       </div>
-    </noscript>`;
+    </noscript>`.replaceAll('<a href="/', `<a href="${base}`);
             html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);
 
             if (page.outputFile) {
