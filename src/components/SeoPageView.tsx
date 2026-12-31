@@ -542,12 +542,12 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
             </div>
             <div>
               <h2 className="text-base font-bold text-[var(--ink)]">
-                {es ? '2. Publicidad (Google AdSense)' : '2. Advertising (Google AdSense)'}
+                {es ? '2. Publicidad (Adsterra)' : '2. Advertising (Adsterra)'}
               </h2>
               <p className="mt-1">
                 {es
-                  ? 'Cuando el usuario acepta el aviso de cookies y publicidad, este sitio puede mostrar anuncios mediante Google AdSense. Puedes cambiar tu preferencia en cualquier momento desde el enlace de privacidad en el pie de página.'
-                  : 'When advertising consent is granted, this site may serve ads via Google AdSense. You can update your preference anytime from the privacy link in the footer.'}
+                  ? 'Cuando el usuario acepta el aviso de cookies y publicidad, este sitio puede mostrar anuncios mediante Adsterra. Puedes cambiar tu preferencia en cualquier momento desde el enlace de privacidad en el pie de página.'
+                  : 'When advertising consent is granted, this site may serve ads via Adsterra. You can update your preference anytime from the privacy link in the footer.'}
               </p>
             </div>
             <div>

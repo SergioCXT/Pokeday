@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import {
   ADSTERRA_CONFIG,
   AdConsentState,
+  getActiveAdProvider,
   getAdConfig,
   loadAdSenseScript,
 } from '../utils/ads';
@@ -95,7 +96,8 @@ export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
   const pushedRef = useRef(false);
   const config = getAdConfig();
   const slotId = variant === 'footer' ? config.footerSlot : config.resultSlot;
-  const useAdSense = config.isConfigured && Boolean(slotId);
+  const useAdSense =
+    getActiveAdProvider() === 'adsense' && config.isConfigured && Boolean(slotId);
   const canRenderLive = consent === 'accepted';
 
   useEffect(() => {

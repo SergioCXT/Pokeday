@@ -955,13 +955,13 @@ export function getRouteSeoMeta(route: Exclude<RouteId, 'not-found'>, locale: Lo
     ? {
         title: 'Política de Privacidad y Cookies | POKEDAY',
         description:
-          'Información transparente sobre almacenamiento local, preferencias de idioma, Google AdSense y analítica opcional con consentimiento.',
+          'Información transparente sobre almacenamiento local, preferencias de idioma, publicidad (Adsterra) y analítica opcional con consentimiento.',
         breadcrumbs: [homeCrumb, { name: 'Privacidad', path: ROUTE_PATHS.privacidad }],
       }
     : {
         title: 'Privacy Policy & Cookies | POKEDAY',
         description:
-          'Transparent details on localStorage progress, language preferences, Google AdSense, and optional consent-gated analytics.',
+          'Transparent details on localStorage progress, language preferences, advertising (Adsterra), and optional consent-gated analytics.',
         breadcrumbs: [homeCrumb, { name: 'Privacy', path: ROUTE_PATHS.privacidad }],
       };
 }

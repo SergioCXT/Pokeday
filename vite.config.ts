@@ -110,9 +110,9 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
       routePath: '/privacidad/',
       title: 'Privacy Policy & Cookies | POKEDAY',
       description:
-        'Transparent details on localStorage progress, language preferences, Google AdSense, and optional consent-gated analytics.',
+        'Transparent details on localStorage progress, language preferences, advertising (Adsterra), and optional consent-gated analytics.',
       h1: 'Privacy Policy & Cookies',
-      body: 'Progress, streaks, audio, and language preferences stay in your browser localStorage. Google AdSense and optional Google Analytics 4 run only with user consent.',
+      body: 'Progress, streaks, audio, and language preferences stay in your browser localStorage. Adsterra advertising and optional Google Analytics 4 run only with user consent.',
       breadcrumbs: [homeCrumb, {name: 'Privacy', path: '/privacidad/'}],
     },
     {

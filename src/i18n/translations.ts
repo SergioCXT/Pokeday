@@ -368,7 +368,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Enabled once advertising cookies are accepted.',
       needsClient: 'Add VITE_ADSENSE_CLIENT_ID and slot IDs in your environment.',
       consentText:
-        'We use non-intrusive advertising (Google AdSense) to keep POKEDAY free. You can accept or use essential cookies only.',
+        'We use non-intrusive advertising (Adsterra) to keep POKEDAY free. You can accept or use essential cookies only.',
       essentialOnly: 'Essential only',
       accept: 'Accept',
       prefsSaved: 'Preferences saved',
@@ -560,7 +560,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Se activará al aceptar las cookies de publicidad.',
       needsClient: 'Añade VITE_ADSENSE_CLIENT_ID y los IDs de bloque en tu entorno.',
       consentText:
-        'Usamos publicidad no intrusiva (Google AdSense) para mantener POKEDAY gratuito. Puedes aceptar o usar solo cookies esenciales.',
+        'Usamos publicidad no intrusiva (Adsterra) para mantener POKEDAY gratuito. Puedes aceptar o usar solo cookies esenciales.',
       essentialOnly: 'Solo esenciales',
       accept: 'Aceptar',
       prefsSaved: 'Preferencias guardadas',
@@ -752,7 +752,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Activé après acceptation des cookies publicitaires.',
       needsClient: 'Ajoutez VITE_ADSENSE_CLIENT_ID et les IDs de bloc.',
       consentText:
-        'Nous affichons des publicités discrètes (Google AdSense) pour garder POKEDAY gratuit.',
+        'Nous affichons des publicités discrètes (Adsterra) pour garder POKEDAY gratuit.',
       essentialOnly: 'Essentiels seuls',
       accept: 'Accepter',
       prefsSaved: 'Préférences enregistrées',
@@ -944,7 +944,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Ativado ao aceitar os cookies de publicidade.',
       needsClient: 'Adicione VITE_ADSENSE_CLIENT_ID e os IDs de bloco.',
       consentText:
-        'Usamos publicidade discreta (Google AdSense) para manter o POKEDAY gratuito.',
+        'Usamos publicidade discreta (Adsterra) para manter o POKEDAY gratuito.',
       essentialOnly: 'Apenas essenciais',
       accept: 'Aceitar',
       prefsSaved: 'Preferências salvas',

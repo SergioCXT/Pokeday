@@ -1,4 +1,5 @@
 export type AdConsentState = 'accepted' | 'declined' | null;
+export type AdProvider = 'adsterra' | 'adsense';
 
 const CONSENT_STORAGE_KEY = 'pokedia_ad_consent_v1';
 
@@ -9,6 +10,11 @@ declare global {
 }
 
 const DEFAULT_ADSENSE_CLIENT_ID = 'ca-pub-4905679424988536';
+
+export function getActiveAdProvider(): AdProvider {
+  const raw = (import.meta.env.VITE_AD_PROVIDER ?? 'adsterra').trim().toLowerCase();
+  return raw === 'adsense' ? 'adsense' : 'adsterra';
+}
 
 export function getAdConfig(): {
   clientId: string;
