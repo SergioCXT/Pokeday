@@ -36,21 +36,21 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
   return (
     <section
       aria-labelledby="home-seo-heading"
-      className="mt-10 space-y-6 text-[#1c1b18]"
+      className="mt-10 space-y-6 text-[var(--ink)]"
     >
       {/* Editorial overview block */}
-      <article className="retro-card rounded-md p-6 sm:p-7 bg-[#fbf8ee] space-y-6">
+      <article className="retro-card rounded-md p-6 sm:p-7 space-y-6">
         <div className="max-w-3xl">
-          <p className="text-xs font-mono font-bold text-[#c82323] uppercase tracking-wide">
+          <p className="text-xs font-mono font-bold text-[var(--ink-red)] uppercase tracking-wide">
             {content.eyebrow}
           </p>
           <h2
             id="home-seo-heading"
-            className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[#1c1b18] leading-snug"
+            className="mt-2 text-xl sm:text-2xl font-bold tracking-tight text-[var(--ink)] leading-snug"
           >
             {content.heading}
           </h2>
-          <p className="mt-3 text-[15px] text-[#454137] leading-relaxed">
+          <p className="mt-3 text-[15px] text-[var(--ink-muted)] leading-relaxed">
             {content.intro}
           </p>
         </div>
@@ -59,12 +59,12 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
           {content.cards.map((card) => (
             <div
               key={card.title}
-              className="rounded-md border-2 border-[#1c1b18] bg-[#efe9d8]/65 p-4 sm:p-5"
+              className="rounded-md border-2 border-[var(--border)] bg-[var(--bg-card-soft)] p-4 sm:p-5"
             >
-              <h3 className="text-sm sm:text-base font-bold text-[#1c1b18]">
+              <h3 className="text-sm sm:text-base font-bold text-[var(--ink)]">
                 {card.title}
               </h3>
-              <p className="mt-2 text-sm text-[#454137] leading-relaxed">
+              <p className="mt-2 text-sm text-[var(--ink-muted)] leading-relaxed">
                 {card.body}
               </p>
             </div>
@@ -72,10 +72,10 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
         </div>
 
         {/* Crawlable internal links */}
-        <div className="pt-4 border-t-2 border-dashed border-[#1c1b18]/20 grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="pt-4 border-t-2 border-dashed border-[var(--border-dashed)] grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-5">
-            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#1c1b18]">
-              <BookOpen className="h-3.5 w-3.5 text-[#c82323]" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[var(--ink)]">
+              <BookOpen className="h-3.5 w-3.5 text-[var(--ink-red)]" aria-hidden="true" />
               <span>{content.linksHeading}</span>
             </h3>
             <ul className="mt-3 space-y-2 text-sm font-semibold">
@@ -84,7 +84,7 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
                   <a
                     href={withBase(item.path)}
                     onClick={(e) => handleLinkClick(e, item.path)}
-                    className="inline-flex items-center text-[#1c1b18] hover:text-[#c82323] underline decoration-[#1c1b18]/30 hover:decoration-[#c82323] underline-offset-4 transition-colors"
+                    className="inline-flex items-center text-[var(--ink)] hover:text-[var(--ink-red)] underline decoration-[var(--border-dashed)] hover:decoration-[var(--ink-red)] underline-offset-4 transition-colors"
                   >
                     {item.label}
                   </a>
@@ -94,8 +94,8 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
           </div>
 
           <div className="lg:col-span-7">
-            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[#1c1b18]">
-              <Compass className="h-3.5 w-3.5 text-[#c82323]" aria-hidden="true" />
+            <h3 className="flex items-center gap-2 text-xs font-mono font-bold uppercase text-[var(--ink)]">
+              <Compass className="h-3.5 w-3.5 text-[var(--ink-red)]" aria-hidden="true" />
               <span>{content.genLinksHeading}</span>
             </h3>
             <ul className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -109,12 +109,12 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
                     <a
                       href={withBase(path)}
                       onClick={(e) => handleLinkClick(e, path)}
-                      className="flex flex-col rounded-sm border-2 border-[#1c1b18] bg-[#fbf8ee] hover:bg-[#f4a216]/25 px-3 py-2 transition-colors"
+                      className="flex flex-col rounded-sm border-2 border-[var(--border)] bg-[var(--bg-card-alt)] hover:bg-[#f4a216]/25 px-3 py-2 transition-colors"
                     >
-                      <span className="text-xs font-mono font-bold text-[#1c1b18]">
+                      <span className="text-xs font-mono font-bold text-[var(--ink)]">
                         G{ed.gen} · {region}
                       </span>
-                      <span className="text-[11px] text-[#575246] font-mono tabular-nums">
+                      <span className="text-[11px] text-[var(--ink-subtle)] font-mono tabular-nums">
                         {count} Pokémon ({ed.year})
                       </span>
                     </a>
@@ -127,22 +127,22 @@ export function HomeSeoContent({ onNavigate }: HomeSeoContentProps) {
       </article>
 
       {/* Accessible FAQ Accordion */}
-      <div className="retro-card rounded-md p-6 sm:p-7 bg-[#fbf8ee]">
-        <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[#1c1b18]">
-          <HelpCircle className="h-5 w-5 text-[#c82323] shrink-0" aria-hidden="true" />
+      <div className="retro-card rounded-md p-6 sm:p-7">
+        <h2 className="flex items-center gap-2 text-lg sm:text-xl font-bold text-[var(--ink)]">
+          <HelpCircle className="h-5 w-5 text-[var(--ink-red)] shrink-0" aria-hidden="true" />
           <span>{content.faqHeading}</span>
         </h2>
-        <div className="mt-4 divide-y-2 divide-[#1c1b18]/15">
+        <div className="mt-4 divide-y-2 divide-[var(--border-subtle)]">
           {content.faqs.map((faq) => (
             <details key={faq.question} className="group py-3">
-              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-[15px] text-[#1c1b18] hover:text-[#c82323] transition-colors">
+              <summary className="flex items-center justify-between gap-4 cursor-pointer list-none font-bold text-sm sm:text-[15px] text-[var(--ink)] hover:text-[var(--ink-red)] transition-colors">
                 <span>{faq.question}</span>
                 <ChevronDown
-                  className="h-4 w-4 shrink-0 text-[#575246] transition-transform group-open:rotate-180"
+                  className="h-4 w-4 shrink-0 text-[var(--ink-subtle)] transition-transform group-open:rotate-180"
                   aria-hidden="true"
                 />
               </summary>
-              <p className="mt-2 text-sm text-[#454137] leading-relaxed pr-6">
+              <p className="mt-2 text-sm text-[var(--ink-muted)] leading-relaxed pr-6">
                 {faq.answer}
               </p>
             </details>

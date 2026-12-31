@@ -12,14 +12,14 @@ export function NotFoundView({ onNavigate }: NotFoundViewProps) {
   const es = isSpanish(locale);
 
   return (
-    <section className="retro-card rounded-md p-8 sm:p-10 bg-[#fbf8ee] text-center max-w-xl mx-auto space-y-4">
-      <p className="text-xs font-mono font-bold text-[#c82323] uppercase">
+    <section className="retro-card rounded-md p-8 sm:p-10 text-center max-w-xl mx-auto space-y-4">
+      <p className="text-xs font-mono font-bold text-[var(--ink-red)] uppercase">
         ERROR 404
       </p>
-      <h1 className="text-2xl sm:text-3xl font-bold text-[#1c1b18]">
+      <h1 className="text-2xl sm:text-3xl font-bold text-[var(--ink)]">
         {es ? 'Página no encontrada' : 'Page not found'}
       </h1>
-      <p className="text-sm text-[#454137] leading-relaxed">
+      <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
         {es
           ? 'La entrada de la Pokédex que buscas no existe o cambió de dirección. Vuelve al reto diario para seguir jugando.'
           : 'The Pokédex page you requested does not exist or has moved. Head back to the daily quiz to keep playing.'}

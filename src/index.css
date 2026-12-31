@@ -6,10 +6,82 @@
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
+/* Dark theme is the default */
+:root,
+html[data-theme="dark"] {
+  --bg-page: #181a1f;
+  --grid-line: rgba(243, 237, 224, 0.045);
+  --bg-card: #22262d;
+  --bg-card-alt: #2b3039;
+  --bg-card-soft: rgba(43, 48, 57, 0.72);
+  --bg-header-strip: #292e37;
+  --bg-footer: #1c1f25;
+  --bg-input: #1a1d23;
+  --bg-input-disabled: #262a32;
+  --bg-result: #2a271f;
+  --bg-won: #173428;
+  --bg-hover-row: #2e3440;
+  --bg-ad: rgba(31, 35, 42, 0.8);
+  --bg-pill-exact: #144432;
+  --ink-pill-exact: #8cf2c2;
+  --bg-pill-partial: #573d09;
+  --ink-pill-partial: #ffd57a;
+  --border: #0d0f12;
+  --border-subtle: rgba(243, 237, 224, 0.14);
+  --border-dashed: rgba(243, 237, 224, 0.25);
+  --shadow-hard: #0c0e11;
+  --ink: #f3ede0;
+  --ink-muted: #c2bba9;
+  --ink-subtle: #9a9383;
+  --ink-red: #ff6b6b;
+  --ink-green: #5ee6a8;
+  --lcd-bg: #a9b884;
+  --lcd-ink: #1a2410;
+  --stage-frame: #4b5246;
+  --chip-active-bg: #f4a216;
+  --chip-active-ink: #1c1b18;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] {
+  --bg-page: #e8e2d0;
+  --grid-line: rgba(28, 27, 24, 0.055);
+  --bg-card: #fbf8ee;
+  --bg-card-alt: #efe9d8;
+  --bg-card-soft: rgba(239, 233, 216, 0.65);
+  --bg-header-strip: #e1dac5;
+  --bg-footer: #dcd5c0;
+  --bg-input: #fffdf5;
+  --bg-input-disabled: #dcd5c0;
+  --bg-result: #fff9e6;
+  --bg-won: #d7f3e5;
+  --bg-hover-row: #f4ebd3;
+  --bg-ad: rgba(242, 236, 218, 0.75);
+  --bg-pill-exact: #d7f3e5;
+  --ink-pill-exact: #0f5132;
+  --bg-pill-partial: #fde9ba;
+  --ink-pill-partial: #7a4a00;
+  --border: #1c1b18;
+  --border-subtle: rgba(28, 27, 24, 0.15);
+  --border-dashed: rgba(28, 27, 24, 0.25);
+  --shadow-hard: #1c1b18;
+  --ink: #1c1b18;
+  --ink-muted: #454137;
+  --ink-subtle: #575246;
+  --ink-red: #c82323;
+  --ink-green: #1a7f5a;
+  --lcd-bg: #c7d3a3;
+  --lcd-ink: #1f2a14;
+  --stage-frame: #8a8e75;
+  --chip-active-bg: #1c1b18;
+  --chip-active-ink: #fbf8ee;
+  color-scheme: light;
+}
+
 @layer base {
   html {
-    background-color: #e8e2d0;
-    color: #1c1b18;
+    background-color: var(--bg-page);
+    color: var(--ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -18,12 +90,13 @@
   body {
     margin: 0;
     min-height: 100dvh;
-    color: #1c1b18;
-    background-color: #e8e2d0;
+    color: var(--ink);
+    background-color: var(--bg-page);
     background-image:
-      linear-gradient(rgba(28, 27, 24, 0.055) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(28, 27, 24, 0.055) 1px, transparent 1px);
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
     background-size: 24px 24px;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   h1, h2, h3, h4 {
@@ -44,20 +117,20 @@
 
 /* Superficies y botones retro táctiles estilo consola portátil 1998 */
 .retro-card {
-  background-color: #fbf8ee;
-  border: 2px solid #1c1b18;
-  box-shadow: 4px 4px 0px #1c1b18;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border);
+  box-shadow: 4px 4px 0px var(--shadow-hard);
 }
 
 .retro-card-sm {
-  background-color: #fbf8ee;
-  border: 2px solid #1c1b18;
-  box-shadow: 2px 2px 0px #1c1b18;
+  background-color: var(--bg-card);
+  border: 2px solid var(--border);
+  box-shadow: 2px 2px 0px var(--shadow-hard);
 }
 
 .retro-btn {
-  border: 2px solid #1c1b18;
-  box-shadow: 3px 3px 0px #1c1b18;
+  border: 2px solid var(--border);
+  box-shadow: 3px 3px 0px var(--shadow-hard);
   transition: transform 90ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 90ms cubic-bezier(0.16, 1, 0.3, 1),
     background-color 140ms ease;
@@ -65,12 +138,12 @@
 
 .retro-btn:hover:not(:disabled) {
   transform: translate(-1px, -1px);
-  box-shadow: 4px 4px 0px #1c1b18;
+  box-shadow: 4px 4px 0px var(--shadow-hard);
 }
 
 .retro-btn:active:not(:disabled) {
   transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #1c1b18;
+  box-shadow: 1px 1px 0px var(--shadow-hard);
 }
 
 .retro-btn:disabled {
@@ -78,18 +151,19 @@
 }
 
 .retro-input {
-  border: 2px solid #1c1b18;
-  background-color: #fffdf5;
-  box-shadow: inset 2px 2px 0px rgba(28, 27, 24, 0.12);
+  border: 2px solid var(--border);
+  background-color: var(--bg-input);
+  color: var(--ink);
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.14);
 }
 
 .retro-input:focus {
   outline: none;
-  box-shadow: inset 2px 2px 0px rgba(28, 27, 24, 0.08), 0 0 0 3px rgba(214, 40, 40, 0.25);
+  box-shadow: inset 2px 2px 0px rgba(0, 0, 0, 0.1), 0 0 0 3px rgba(214, 40, 40, 0.35);
 }
 
 .lcd-screen {
-  background-color: #c7d3a3;
+  background-color: var(--lcd-bg);
   background-image: repeating-linear-gradient(
     to bottom,
     rgba(28, 38, 16, 0.05) 0px,
@@ -97,7 +171,7 @@
     transparent 2px,
     transparent 4px
   );
-  border: 3px solid #1c1b18;
+  border: 3px solid var(--border);
   box-shadow: inset 3px 3px 0px rgba(28, 38, 16, 0.22);
 }
 

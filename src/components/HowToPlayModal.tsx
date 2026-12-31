@@ -23,7 +23,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1c1b18]/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="help-modal-title"
@@ -33,7 +33,7 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
         className="retro-card w-full max-w-lg rounded-md overflow-hidden animate-fade-in-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="bg-[#c82323] border-b-2 border-[#1c1b18] px-5 py-4 flex items-center justify-between gap-4">
+        <div className="bg-[#c82323] border-b-2 border-[var(--border)] px-5 py-4 flex items-center justify-between gap-4">
           <h2
             id="help-modal-title"
             className="text-base sm:text-lg font-bold text-[#fbf8ee]"
@@ -45,50 +45,50 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
             type="button"
             onClick={onClose}
             aria-label={t.common.close}
-            className="retro-btn p-1.5 bg-[#fbf8ee] text-[#1c1b18] rounded cursor-pointer"
+            className="retro-btn p-1.5 bg-[var(--bg-card)] text-[var(--ink)] rounded cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="p-6 space-y-5 text-sm text-[#1c1b18]">
-          <p className="text-[#575246] leading-relaxed">
+        <div className="p-6 space-y-5 text-sm text-[var(--ink)]">
+          <p className="text-[var(--ink-muted)] leading-relaxed">
             {t.help.introBefore}
-            <strong className="text-[#1c1b18]">{t.help.introBold}</strong>
+            <strong className="text-[var(--ink)]">{t.help.introBold}</strong>
             {t.help.introAfter}
           </p>
 
           <div>
-            <h3 className="text-sm font-bold text-[#1c1b18]">{t.help.classicTitle}</h3>
-            <p className="mt-1 text-[#575246] leading-relaxed">{t.help.classicBody}</p>
+            <h3 className="text-sm font-bold text-[var(--ink)]">{t.help.classicTitle}</h3>
+            <p className="mt-1 text-[var(--ink-muted)] leading-relaxed">{t.help.classicBody}</p>
             <div className="mt-3 grid grid-cols-2 gap-2.5 text-xs font-semibold">
-              <div className="flex items-center gap-2 p-2.5 rounded bg-[#d7f3e5] text-[#0f5132] border-2 border-[#1c1b18]">
+              <div className="flex items-center gap-2 p-2.5 rounded bg-[var(--bg-pill-exact)] text-[var(--ink-pill-exact)] border-2 border-[var(--border)]">
                 <Check className="h-4 w-4 shrink-0" />
                 <span>{t.help.legendExact}</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded bg-[#fde9ba] text-[#7a4a00] border-2 border-[#1c1b18]">
+              <div className="flex items-center gap-2 p-2.5 rounded bg-[var(--bg-pill-partial)] text-[var(--ink-pill-partial)] border-2 border-[var(--border)]">
                 <span className="font-bold shrink-0 text-sm">≈</span>
                 <span>{t.help.legendPartial}</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded bg-[#efe9d8] text-[#1c1b18] border-2 border-[#1c1b18]">
-                <ArrowUp className="h-4 w-4 shrink-0 text-[#c82323]" />
+              <div className="flex items-center gap-2 p-2.5 rounded bg-[var(--bg-card-alt)] text-[var(--ink)] border-2 border-[var(--border)]">
+                <ArrowUp className="h-4 w-4 shrink-0 text-[var(--ink-red)]" />
                 <span>{t.help.legendHigher}</span>
               </div>
-              <div className="flex items-center gap-2 p-2.5 rounded bg-[#efe9d8] text-[#1c1b18] border-2 border-[#1c1b18]">
-                <ArrowDown className="h-4 w-4 shrink-0 text-[#c82323]" />
+              <div className="flex items-center gap-2 p-2.5 rounded bg-[var(--bg-card-alt)] text-[var(--ink)] border-2 border-[var(--border)]">
+                <ArrowDown className="h-4 w-4 shrink-0 text-[var(--ink-red)]" />
                 <span>{t.help.legendLower}</span>
               </div>
             </div>
           </div>
 
-          <div className="pt-4 border-t-2 border-[#1c1b18]/15">
-            <h3 className="text-sm font-bold text-[#1c1b18]">{t.help.silhouetteTitle}</h3>
-            <p className="mt-1 text-[#575246] leading-relaxed">{t.help.silhouetteBody}</p>
+          <div className="pt-4 border-t-2 border-[var(--border-subtle)]">
+            <h3 className="text-sm font-bold text-[var(--ink)]">{t.help.silhouetteTitle}</h3>
+            <p className="mt-1 text-[var(--ink-muted)] leading-relaxed">{t.help.silhouetteBody}</p>
           </div>
 
-          <div className="pt-4 border-t-2 border-[#1c1b18]/15">
-            <h3 className="text-sm font-bold text-[#1c1b18]">{t.help.triviaTitle}</h3>
-            <p className="mt-1 text-[#575246] leading-relaxed">{t.help.triviaBody}</p>
+          <div className="pt-4 border-t-2 border-[var(--border-subtle)]">
+            <h3 className="text-sm font-bold text-[var(--ink)]">{t.help.triviaTitle}</h3>
+            <p className="mt-1 text-[var(--ink-muted)] leading-relaxed">{t.help.triviaBody}</p>
           </div>
 
           <div className="pt-2 flex justify-end">

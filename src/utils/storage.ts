@@ -23,7 +23,7 @@ export function loadProgress(): StoredProgress {
       silhouette: parsed.silhouette ?? {},
       trivia: parsed.trivia ?? {},
       history: parsed.history ?? {},
-      soundEnabled: parsed.soundEnabled ?? true,
+      soundEnabled: true,
     };
   } catch {
     return getDefaultProgress();

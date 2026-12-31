@@ -44,6 +44,8 @@ export interface Translations {
     loadingAlt: string;
     privacy: string;
     language: string;
+    lightMode: string;
+    darkMode: string;
   };
   classic: {
     modePracticeTag: string;
@@ -56,6 +58,7 @@ export interface Translations {
     hintCategory: string;
     hintEntry: string;
     hintLocked: string;
+    hintsOptional: string;
     unlocksIn: string;
     startsWith: string;
     wonBanner: string;
@@ -229,6 +232,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingAlt: 'Pokémon',
       privacy: 'Privacy',
       language: 'Language',
+      lightMode: 'Switch to light mode',
+      darkMode: 'Switch to dark mode',
     },
     classic: {
       modePracticeTag: 'PRACTICE',
@@ -241,6 +246,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       hintCategory: 'Pokédex category',
       hintEntry: 'Pokédex entry',
       hintLocked: 'Locked. Make more guesses to unlock.',
+      hintsOptional: 'Hints',
       unlocksIn: 'in',
       startsWith: 'Starts with',
       wonBanner: 'CAUGHT IN',
@@ -418,6 +424,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingAlt: 'Pokémon',
       privacy: 'Privacidad',
       language: 'Idioma',
+      lightMode: 'Cambiar a modo claro',
+      darkMode: 'Cambiar a modo oscuro',
     },
     classic: {
       modePracticeTag: 'PRÁCTICA',
@@ -430,6 +438,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       hintCategory: 'Categoría Pokédex',
       hintEntry: 'Entrada Pokédex',
       hintLocked: 'Bloqueado. Realiza más intentos.',
+      hintsOptional: 'Pistas',
       unlocksIn: 'en',
       startsWith: 'Empieza por',
       wonBanner: 'CAPTURADO EN',
@@ -607,6 +616,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingAlt: 'Pokémon',
       privacy: 'Confidentialité',
       language: 'Langue',
+      lightMode: 'Passer en mode clair',
+      darkMode: 'Passer en mode sombre',
     },
     classic: {
       modePracticeTag: 'ENTRAÎNEMENT',
@@ -619,6 +630,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       hintCategory: 'Catégorie Pokédex',
       hintEntry: 'Description Pokédex',
       hintLocked: 'Verrouillé. Faites encore quelques essais.',
+      hintsOptional: 'Indices',
       unlocksIn: 'dans',
       startsWith: 'Commence par',
       wonBanner: 'CAPTURÉ EN',
@@ -796,6 +808,8 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       loadingAlt: 'Pokémon',
       privacy: 'Privacidade',
       language: 'Idioma',
+      lightMode: 'Mudar para modo claro',
+      darkMode: 'Mudar para modo escuro',
     },
     classic: {
       modePracticeTag: 'PRÁTICA',
@@ -808,6 +822,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       hintCategory: 'Categoria Pokédex',
       hintEntry: 'Registro Pokédex',
       hintLocked: 'Bloqueado. Faça mais tentativas.',
+      hintsOptional: 'Dicas',
       unlocksIn: 'em',
       startsWith: 'Começa com',
       wonBanner: 'CAPTURADO EM',

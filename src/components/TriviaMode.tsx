@@ -86,7 +86,7 @@ export function TriviaMode({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums font-semibold text-[#575246]">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-mono tabular-nums font-semibold text-[var(--ink-subtle)]">
             <span>
               {t.classic.challengeTag} #{dayNumber}
             </span>
@@ -97,11 +97,11 @@ export function TriviaMode({
               {answers.filter((a) => a !== -1).length}/{questions.length} {t.trivia.answeredCount}
             </span>
           </div>
-          <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[#1c1b18]">
+          <h1 className="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
             {t.trivia.title}
           </h1>
         </div>
-        <span className="text-xs text-[#454137] font-mono tabular-nums font-semibold whitespace-nowrap">
+        <span className="text-xs text-[var(--ink-subtle)] font-mono tabular-nums font-semibold whitespace-nowrap">
           {t.common.resetIn} {countdown}
         </span>
       </div>
@@ -124,12 +124,12 @@ export function TriviaMode({
               aria-label={`${t.trivia.questionOf} ${idx + 1}`}
               className={`retro-btn flex-1 h-11 rounded-md text-sm font-mono tabular-nums font-bold flex items-center justify-center gap-1.5 cursor-pointer ${
                 isCurrent
-                  ? 'bg-[#1c1b18] text-[#f4a216]'
+                  ? 'bg-[var(--chip-active-bg)] text-[var(--chip-active-ink)]'
                   : answered
                   ? correct
                     ? 'bg-[#1a7f5a] text-[#fbf8ee]'
                     : 'bg-[#d62828] text-[#fbf8ee]'
-                  : 'bg-[#fbf8ee] text-[#1c1b18]'
+                  : 'bg-[var(--bg-card)] text-[var(--ink)]'
               }`}
             >
               <span>{idx + 1}</span>
@@ -148,11 +148,11 @@ export function TriviaMode({
         <section className="retro-card rounded-md p-6 sm:p-8 space-y-6 animate-fade-in-up">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div>
-              <p className="text-xs font-mono font-bold text-[#c82323]">{t.trivia.finalScore}</p>
-              <h2 className="mt-1 text-4xl font-bold text-[#1c1b18] font-mono tabular-nums">
+              <p className="text-xs font-mono font-bold text-[var(--ink-red)]">{t.trivia.finalScore}</p>
+              <h2 className="mt-1 text-4xl font-bold text-[var(--ink)] font-mono tabular-nums">
                 {score} / {questions.length}
               </h2>
-              <p className="mt-2 text-sm text-[#454137] max-w-md leading-relaxed">
+              <p className="mt-2 text-sm text-[var(--ink-muted)] max-w-md leading-relaxed">
                 {score === 5
                   ? t.trivia.perfectMsg
                   : score >= 3
@@ -182,24 +182,24 @@ export function TriviaMode({
             </div>
           </div>
 
-          <div className="divide-y-2 divide-[#1c1b18]/15 border-t-2 border-[#1c1b18]/20 pt-2">
+          <div className="divide-y-2 divide-[var(--border-subtle)] border-t-2 border-[var(--border-subtle)] pt-2">
             {questions.map((q, idx) => {
               const ok = answers[idx] === q.correctIndex;
               return (
                 <div key={q.id} className="py-4 flex items-start gap-4">
                   <div
-                    className={`mt-0.5 w-7 h-7 rounded-sm border-2 border-[#1c1b18] flex items-center justify-center shrink-0 ${
+                    className={`mt-0.5 w-7 h-7 rounded-sm border-2 border-[var(--border)] flex items-center justify-center shrink-0 ${
                       ok ? 'bg-[#1a7f5a] text-[#fbf8ee]' : 'bg-[#d62828] text-[#fbf8ee]'
                     }`}
                   >
                     {ok ? <Check className="h-4 w-4" /> : <X className="h-4 w-4" />}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <div className="text-xs font-mono font-semibold text-[#575246]">
+                    <div className="text-xs font-mono font-semibold text-[var(--ink-subtle)]">
                       Q{idx + 1} · {t.trivia.categories[q.category]}
                     </div>
-                    <p className="mt-0.5 text-sm font-bold text-[#1c1b18]">{q.prompt}</p>
-                    <p className="mt-1 text-xs text-[#454137] leading-relaxed">{q.explanation}</p>
+                    <p className="mt-0.5 text-sm font-bold text-[var(--ink)]">{q.prompt}</p>
+                    <p className="mt-1 text-xs text-[var(--ink-muted)] leading-relaxed">{q.explanation}</p>
                   </div>
                 </div>
               );
@@ -208,18 +208,18 @@ export function TriviaMode({
           <AdSlot
             variant="result"
             consent={adConsent}
-            className="pt-4 border-t-2 border-dashed border-[#1c1b18]/20"
+            className="pt-4 border-t-2 border-dashed border-[var(--border-dashed)]"
           />
         </section>
       ) : (
         <section className="retro-card rounded-md p-6 sm:p-8 space-y-6 animate-fade-in-up">
           <div className="lcd-screen rounded-sm p-5">
-            <div className="text-xs font-mono font-bold text-[#1f2a14]/80">
+            <div className="text-xs font-mono font-bold text-[var(--lcd-ink)]/80">
               {t.trivia.questionOf} {currentIdx + 1}/{questions.length} ·{' '}
               {t.trivia.categories[activeQ.category].toUpperCase()}
             </div>
             <h2
-              className="mt-2 text-lg sm:text-xl font-bold text-[#1f2a14] leading-snug max-w-3xl"
+              className="mt-2 text-lg sm:text-xl font-bold text-[var(--lcd-ink)] leading-snug max-w-3xl"
               style={{ fontFamily: 'var(--font-sans)' }}
             >
               {activeQ.prompt}
@@ -231,14 +231,14 @@ export function TriviaMode({
               const isSelected = selectedOption === idx;
               const isCorrectOption = idx === activeQ.correctIndex;
 
-              let btnClass = 'bg-[#fbf8ee] text-[#1c1b18] hover:bg-[#f4a216]/35';
+              let btnClass = 'bg-[var(--bg-card-alt)] text-[var(--ink)] hover:bg-[#f4a216]/30';
               if (isAnswered) {
                 if (isCorrectOption) {
                   btnClass = 'bg-[#1a7f5a] text-[#fbf8ee]';
                 } else if (isSelected) {
                   btnClass = 'bg-[#d62828] text-[#fbf8ee]';
                 } else {
-                  btnClass = 'bg-[#e8e2d0] text-[#787262]';
+                  btnClass = 'bg-[var(--bg-card-soft)] text-[var(--ink-subtle)]';
                 }
               }
 
@@ -270,7 +270,7 @@ export function TriviaMode({
           </div>
 
           {isAnswered && (
-            <div className="pt-5 border-t-2 border-[#1c1b18]/15 flex flex-col sm:flex-row sm:items-center justify-between gap-5 animate-fade-in-up">
+            <div className="pt-5 border-t-2 border-[var(--border-subtle)] flex flex-col sm:flex-row sm:items-center justify-between gap-5 animate-fade-in-up">
               <div className="flex items-center gap-4">
                 {relatedPokemon && (
                   <div className="lcd-screen rounded-sm p-1.5 shrink-0">
@@ -280,14 +280,16 @@ export function TriviaMode({
                 <div>
                   <div
                     className={`text-xs font-mono font-bold ${
-                      selectedOption === activeQ.correctIndex ? 'text-[#1a7f5a]' : 'text-[#c82323]'
+                      selectedOption === activeQ.correctIndex
+                        ? 'text-[var(--ink-green)]'
+                        : 'text-[var(--ink-red)]'
                     }`}
                   >
                     {selectedOption === activeQ.correctIndex
                       ? t.trivia.correct
                       : t.trivia.incorrect}
                   </div>
-                  <p className="mt-1 text-sm text-[#1c1b18] leading-relaxed max-w-xl">
+                  <p className="mt-1 text-sm text-[var(--ink)] leading-relaxed max-w-xl">
                     {activeQ.explanation}
                   </p>
                 </div>

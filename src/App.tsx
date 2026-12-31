@@ -10,6 +10,7 @@ import {
   getTodayDateKey,
 } from './utils/daily';
 import { loadProgress, saveProgress } from './utils/storage';
+import { ThemeMode, applyTheme, loadTheme, saveTheme } from './utils/theme';
 import { useI18n } from './i18n/I18nContext';
 import { SUPPORTED_LOCALES } from './i18n/types';
 import { Header } from './components/Header';
@@ -37,6 +38,7 @@ import { getRouteSeoMeta, isSpanish } from './data/seoContent';
 
 export default function App() {
   const { locale, setLocale, t } = useI18n();
+  const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
   const [route, setRoute] = useState<RouteId>(() =>
     typeof window !== 'undefined' ? resolveRouteFromPath(window.location.pathname) : 'home'
   );
@@ -53,6 +55,15 @@ export default function App() {
   const [consentBarOpen, setConsentBarOpen] = useState<boolean>(() => loadAdConsent() === null);
   const [toast, setToast] = useState<string | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    applyTheme(theme);
+    saveTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = useCallback(() => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  }, []);
 
   const navigate = useCallback((rawPath: string) => {
     const normalized = normalizePathname(rawPath);
@@ -181,10 +192,6 @@ export default function App() {
     answers: Array(dailyTrivia.length).fill(-1),
     status: 'playing' as const,
     score: 0,
-  };
-
-  const handleToggleSound = () => {
-    setProgress((prev) => ({ ...prev, soundEnabled: !prev.soundEnabled }));
   };
 
   const handleGuessClassic = (pokemonId: number, won: boolean, lost: boolean) => {
@@ -343,11 +350,13 @@ export default function App() {
       ];
 
   return (
-    <div className="min-h-dvh flex flex-col text-[#1c1b18]">
+    <div className="min-h-dvh flex flex-col text-[var(--ink)]">
       <Header
         activeMode={activeMode}
         onSelectMode={(m) => handleSelectMode(m)}
         onOpenHelp={() => setHelpOpen(true)}
+        theme={theme}
+        onToggleTheme={handleToggleTheme}
       />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
@@ -361,8 +370,6 @@ export default function App() {
                 dailyTarget={dailyClassicTarget}
                 guessIds={classicRecord.guessIds}
                 status={classicRecord.status}
-                soundEnabled={progress.soundEnabled}
-                onToggleSound={handleToggleSound}
                 onGuessDaily={handleGuessClassic}
                 onNotify={notify}
                 onGoToMode={(m) => handleSelectMode(m)}
@@ -380,7 +387,7 @@ export default function App() {
                 dailyTarget={dailySilhouetteTarget}
                 guessIds={silhouetteRecord.guessIds}
                 status={silhouetteRecord.status}
-                soundEnabled={progress.soundEnabled}
+                soundEnabled={true}
                 onGuessDaily={handleGuessSilhouette}
                 onNotify={notify}
                 onGoToTrivia={() => handleSelectMode('trivia')}
@@ -397,7 +404,7 @@ export default function App() {
                 answers={triviaRecord.answers}
                 status={triviaRecord.status}
                 score={triviaRecord.score}
-                soundEnabled={progress.soundEnabled}
+                soundEnabled={true}
                 onAnswer={handleTriviaAnswer}
                 onNotify={notify}
                 onGoToStats={() => handleSelectMode('stats')}
@@ -434,8 +441,8 @@ export default function App() {
         {route === 'not-found' && <NotFoundView onNavigate={navigate} />}
       </main>
 
-      <footer className="border-t-[3px] border-[#1c1b18] bg-[#dcd5c0] mt-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4 text-xs text-[#454137] font-medium">
+      <footer className="border-t-[3px] border-[var(--border)] bg-[var(--bg-footer)] mt-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4 text-xs text-[var(--ink-muted)] font-medium">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center md:justify-start gap-x-5 gap-y-2 font-mono font-bold">
               {footerLinks.map((item) => (
@@ -443,7 +450,7 @@ export default function App() {
                   key={item.path}
                   href={withBase(item.path)}
                   onClick={(e) => handleFooterLink(e, item.path)}
-                  className="text-[#1c1b18] hover:text-[#c82323] transition-colors"
+                  className="text-[var(--ink)] hover:text-[var(--ink-red)] transition-colors"
                 >
                   {item.label}
                 </a>
@@ -454,7 +461,7 @@ export default function App() {
               <div
                 role="group"
                 aria-label={t.common.language}
-                className="flex items-center p-0.5 bg-[#efe9d8] border-2 border-[#1c1b18] rounded-sm"
+                className="flex items-center p-0.5 bg-[var(--bg-card-alt)] border-2 border-[var(--border)] rounded-sm"
               >
                 {SUPPORTED_LOCALES.map((item) => (
                   <button
@@ -464,8 +471,8 @@ export default function App() {
                     title={item.nativeName}
                     className={`px-2 py-1 text-[11px] rounded-xs transition-colors cursor-pointer ${
                       locale === item.code
-                        ? 'bg-[#1c1b18] text-[#f4a216]'
-                        : 'text-[#454137] hover:text-[#1c1b18]'
+                        ? 'bg-[#f4a216] text-[#1c1b18]'
+                        : 'text-[var(--ink-muted)] hover:text-[var(--ink)]'
                     }`}
                   >
                     {item.label}
@@ -475,14 +482,14 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => setConsentBarOpen(true)}
-                className="hover:text-[#c82323] transition-colors cursor-pointer"
+                className="text-[var(--ink)] hover:text-[var(--ink-red)] transition-colors cursor-pointer"
               >
                 {t.common.privacy}
               </button>
             </div>
           </div>
 
-          <p className="text-center md:text-left border-t border-[#1c1b18]/15 pt-3">
+          <p className="text-center md:text-left border-t border-[var(--border-subtle)] pt-3">
             {t.footer.disclaimer}
           </p>
         </div>
@@ -500,7 +507,7 @@ export default function App() {
         <div
           role="status"
           aria-live="polite"
-          className={`retro-card-sm fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md bg-[#1c1b18] text-[#f4a216] text-xs font-mono font-bold animate-fade-in-up ${
+          className={`retro-card-sm fixed left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-md bg-[#0e1013] text-[#f4a216] text-xs font-mono font-bold animate-fade-in-up ${
             consentBarOpen ? 'bottom-20' : 'bottom-5'
           }`}
         >

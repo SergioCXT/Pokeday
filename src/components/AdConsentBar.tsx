@@ -15,15 +15,15 @@ export function AdConsentBar({ visible, onAccept, onDecline }: AdConsentBarProps
     <div
       role="region"
       aria-label={t.common.privacy}
-      className="fixed bottom-0 inset-x-0 z-50 border-t-[3px] border-[#1c1b18] bg-[#fbf8ee] px-4 py-2.5 shadow-[0_-4px_0_rgba(28,27,24,0.12)]"
+      className="fixed bottom-0 inset-x-0 z-50 border-t-[3px] border-[var(--border)] bg-[var(--bg-card)] px-4 py-2.5 shadow-[0_-4px_0_rgba(0,0,0,0.2)]"
     >
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
-        <p className="text-[#454137] leading-snug">{t.ads.consentText}</p>
+        <p className="text-[var(--ink-muted)] leading-snug">{t.ads.consentText}</p>
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={onDecline}
-            className="retro-btn px-3 py-1.5 rounded-md bg-[#e8e2d0] text-[#1c1b18] font-bold whitespace-nowrap cursor-pointer"
+            className="retro-btn px-3 py-1.5 rounded-md bg-[var(--bg-card-alt)] text-[var(--ink)] font-bold whitespace-nowrap cursor-pointer"
           >
             {t.ads.essentialOnly}
           </button>

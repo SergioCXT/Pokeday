@@ -43,13 +43,13 @@ export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
 
   return (
     <aside aria-label={t.ads.label} className={`w-full ${className}`}>
-      <div className="flex items-center justify-between px-1 mb-1 text-[10px] font-mono font-semibold text-[#666153]">
+      <div className="flex items-center justify-between px-1 mb-1 text-[10px] font-mono font-semibold text-[var(--ink-subtle)]">
         <span>{t.ads.label}</span>
         {!config.isConfigured && <span>{t.ads.pending}</span>}
       </div>
 
       <div
-        className={`w-full ${heightClass} rounded-md border-2 border-dashed border-[#1c1b18]/25 bg-[#f2ecda]/75 flex items-center justify-center overflow-hidden px-4 py-3`}
+        className={`w-full ${heightClass} rounded-md border-2 border-dashed border-[var(--border-dashed)] bg-[var(--bg-ad)] flex items-center justify-center overflow-hidden px-4 py-3`}
       >
         {canRenderLive ? (
           <ins
@@ -63,10 +63,10 @@ export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
           />
         ) : (
           <div className="text-center">
-            <p className="text-xs font-mono font-bold text-[#454137]">
+            <p className="text-xs font-mono font-bold text-[var(--ink-muted)]">
               {variant === 'footer' ? t.ads.footerSlot : t.ads.resultSlot}
             </p>
-            <p className="mt-0.5 text-[11px] text-[#666153]">
+            <p className="mt-0.5 text-[11px] text-[var(--ink-subtle)]">
               {config.isConfigured
                 ? consent === 'accepted'
                   ? t.ads.missingSlot(envName, config.clientId)

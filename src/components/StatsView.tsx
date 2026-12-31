@@ -75,8 +75,8 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-mono font-semibold text-[#575246]">{t.stats.kicker}</p>
-          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[#1c1b18]">
+          <p className="text-xs font-mono font-semibold text-[var(--ink-subtle)]">{t.stats.kicker}</p>
+          <h1 className="mt-1 text-2xl sm:text-3xl font-bold tracking-tight text-[var(--ink)]">
             {t.stats.title}
           </h1>
         </div>
@@ -119,12 +119,12 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
             key={kpi.label}
             className="retro-card rounded-md p-5 flex flex-col justify-between gap-1"
           >
-            <span className="text-xs font-mono font-bold text-[#575246]">{kpi.label}</span>
+            <span className="text-xs font-mono font-bold text-[var(--ink-subtle)]">{kpi.label}</span>
             <div className="flex items-baseline gap-2 mt-1">
-              <span className="text-3xl font-bold text-[#1c1b18] font-mono tabular-nums">
+              <span className="text-3xl font-bold text-[var(--ink)] font-mono tabular-nums">
                 {kpi.value}
               </span>
-              <span className="text-xs text-[#666153] font-mono tabular-nums font-semibold">
+              <span className="text-xs text-[var(--ink-subtle)] font-mono tabular-nums font-semibold">
                 {kpi.unit}
               </span>
             </div>
@@ -136,18 +136,18 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
         <div className="lg:col-span-5 space-y-6">
           <section className="retro-card rounded-md p-6 space-y-4">
             <div>
-              <h2 className="text-sm font-bold text-[#1c1b18]">{t.stats.distTitle}</h2>
-              <p className="text-xs text-[#575246] mt-0.5">{t.stats.distSubtitle}</p>
+              <h2 className="text-sm font-bold text-[var(--ink)]">{t.stats.distTitle}</h2>
+              <p className="text-xs text-[var(--ink-subtle)] mt-0.5">{t.stats.distSubtitle}</p>
             </div>
             <div className="space-y-2.5 pt-1">
               {dist.map((row) => {
                 const pct = row.count > 0 ? Math.max(14, Math.round((row.count / maxDist) * 100)) : 0;
                 return (
                   <div key={row.attempts} className="flex items-center gap-3 text-xs">
-                    <span className="w-4 font-mono tabular-nums font-bold text-[#1c1b18] text-right">
+                    <span className="w-4 font-mono tabular-nums font-bold text-[var(--ink)] text-right">
                       {row.attempts}
                     </span>
-                    <div className="flex-1 h-7 bg-[#e8e2d0] border-2 border-[#1c1b18] rounded-sm overflow-hidden">
+                    <div className="flex-1 h-7 bg-[var(--bg-card-alt)] border-2 border-[var(--border)] rounded-sm overflow-hidden">
                       {row.count > 0 ? (
                         <div
                           className="h-full bg-[#d62828] flex items-center justify-end pr-2 text-[#fbf8ee] font-mono tabular-nums font-bold transition-all duration-300"
@@ -156,7 +156,7 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
                           {row.count}
                         </div>
                       ) : (
-                        <div className="h-full flex items-center pl-2 text-[#787262] font-mono tabular-nums font-semibold">
+                        <div className="h-full flex items-center pl-2 text-[var(--ink-subtle)] font-mono tabular-nums font-semibold">
                           0
                         </div>
                       )}
@@ -168,17 +168,17 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
           </section>
 
           <section className="retro-card rounded-md p-6 space-y-3">
-            <h2 className="text-sm font-bold text-[#1c1b18]">{t.stats.pokedexTitle}</h2>
+            <h2 className="text-sm font-bold text-[var(--ink)]">{t.stats.pokedexTitle}</h2>
             <div className="grid grid-cols-3 gap-2">
               {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((gen) => (
                 <div
                   key={gen}
-                  className="bg-[#efe9d8] border-2 border-[#1c1b18] rounded-sm px-2.5 py-2"
+                  className="bg-[var(--bg-card-alt)] border-2 border-[var(--border)] rounded-sm px-2.5 py-2"
                 >
-                  <div className="text-[11px] font-mono font-bold text-[#575246]">
+                  <div className="text-[11px] font-mono font-bold text-[var(--ink-subtle)]">
                     G{gen} · {getRegionLabel(gen, locale)}
                   </div>
-                  <div className="text-base font-mono tabular-nums font-bold text-[#1c1b18]">
+                  <div className="text-base font-mono tabular-nums font-bold text-[var(--ink)]">
                     {GENERATION_COUNTS[gen] ?? 0}
                   </div>
                 </div>
@@ -188,68 +188,68 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
         </div>
 
         <section className="lg:col-span-7 retro-card rounded-md overflow-hidden">
-          <div className="px-6 py-4 border-b-2 border-[#1c1b18] bg-[#e1dac5]">
-            <h2 className="text-sm font-bold text-[#1c1b18]">{t.stats.historyTitle}</h2>
-            <p className="text-xs text-[#454137] mt-0.5">{t.stats.historySubtitle}</p>
+          <div className="px-6 py-4 border-b-2 border-[var(--border)] bg-[var(--bg-header-strip)]">
+            <h2 className="text-sm font-bold text-[var(--ink)]">{t.stats.historyTitle}</h2>
+            <p className="text-xs text-[var(--ink-muted)] mt-0.5">{t.stats.historySubtitle}</p>
           </div>
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-[#efe9d8] border-b-2 border-[#1c1b18] text-[11px] font-mono font-bold text-[#1c1b18]">
+                <tr className="bg-[var(--bg-card-alt)] border-b-2 border-[var(--border)] text-[11px] font-mono font-bold text-[var(--ink)]">
                   <th className="py-2.5 px-6">{t.stats.colDate}</th>
                   <th className="py-2.5 px-4 text-center">{t.stats.colClassic}</th>
                   <th className="py-2.5 px-4 text-center">{t.stats.colSilhouette}</th>
                   <th className="py-2.5 px-6 text-right">{t.stats.colTrivia}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y-2 divide-[#1c1b18]/10 bg-[#fbf8ee]">
+              <tbody className="divide-y-2 divide-[var(--border-subtle)] bg-[var(--bg-card)]">
                 {last14Days.map(({ key, label, entry }) => (
-                  <tr key={key} className="hover:bg-[#f4ebd3] transition-colors">
-                    <td className="py-2.5 px-6 font-bold text-[#1c1b18] whitespace-nowrap text-xs sm:text-sm">
+                  <tr key={key} className="hover:bg-[var(--bg-hover-row)] transition-colors">
+                    <td className="py-2.5 px-6 font-bold text-[var(--ink)] whitespace-nowrap text-xs sm:text-sm">
                       {label}
                       {key === todayKey && (
-                        <span className="ml-2 text-[11px] font-mono text-[#c82323]">
+                        <span className="ml-2 text-[11px] font-mono text-[var(--ink-red)]">
                           {t.common.today}
                         </span>
                       )}
                     </td>
                     <td className="py-2.5 px-4 text-center">
                       {entry?.classic === 'won' ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1a7f5a] font-mono tabular-nums">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-green)] font-mono tabular-nums">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           {entry.classicAttempts}/8
                         </span>
                       ) : entry?.classic === 'lost' ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#c82323] font-mono">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-red)] font-mono">
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                           X/8
                         </span>
                       ) : (
-                        <Minus className="h-3.5 w-3.5 text-[#a19a88] mx-auto" aria-hidden="true" />
+                        <Minus className="h-3.5 w-3.5 text-[var(--ink-subtle)] mx-auto" aria-hidden="true" />
                       )}
                     </td>
                     <td className="py-2.5 px-4 text-center">
                       {entry?.silhouette === 'won' ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#1a7f5a] font-mono tabular-nums">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-green)] font-mono tabular-nums">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                           {entry.silhouetteAttempts}/6
                         </span>
                       ) : entry?.silhouette === 'lost' ? (
-                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[#c82323] font-mono">
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-red)] font-mono">
                           <X className="h-3.5 w-3.5" aria-hidden="true" />
                           X/6
                         </span>
                       ) : (
-                        <Minus className="h-3.5 w-3.5 text-[#a19a88] mx-auto" aria-hidden="true" />
+                        <Minus className="h-3.5 w-3.5 text-[var(--ink-subtle)] mx-auto" aria-hidden="true" />
                       )}
                     </td>
                     <td className="py-2.5 px-6 text-right font-mono tabular-nums text-xs">
                       {entry?.triviaScore !== undefined ? (
-                        <span className="font-bold text-[#1c1b18]">
+                        <span className="font-bold text-[var(--ink)]">
                           {entry.triviaScore}/{entry.triviaTotal ?? 5}
                         </span>
                       ) : (
-                        <span className="text-[#a19a88]">—</span>
+                        <span className="text-[var(--ink-subtle)]">—</span>
                       )}
                     </td>
                   </tr>

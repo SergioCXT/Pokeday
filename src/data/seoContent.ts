@@ -393,7 +393,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
         id: 'q12',
         category: 'Juego diario',
         question: '¿Cuántos intentos tienes en el reto diario Clásico de POKEDAY?',
-        answer: '8 intentos diarios con pistas desbloqueables.',
+        answer: '8 intentos diarios con 3 pistas opcionales.',
         explanation:
           'Además, puedes activar el modo Práctica y filtrar cualquier generación de G1 a G9 sin alterar tu racha diaria.',
       },
@@ -583,9 +583,9 @@ export function getGuidesContent(locale: Locale): {
               ],
             },
             {
-              heading: 'Cuándo apoyarte en las pistas desbloqueables',
+              heading: 'Cuándo apoyarte en las pistas opcionales',
               paragraphs: [
-                'Al tercer intento se desbloquea el hábitat y la región; al quinto, la categoría de la Pokédex; y al séptimo, la inicial junto a la descripción. Junto con el modo Práctica por generación, es la mejor forma de mantener una racha constante.',
+                'Debajo del buscador encontrarás tres iconos de pista opcionales (hábitat y región, categoría de la Pokédex y letra inicial junto a la descripción). Puedes activarlos cuando quieras o jugar sin ninguno para un reto mayor.',
               ],
             },
           ],
@@ -678,9 +678,9 @@ export function getGuidesContent(locale: Locale): {
             ],
           },
           {
-            heading: 'Use progressive hints wisely',
+            heading: 'Use optional hints whenever you want',
             paragraphs: [
-              'Habitat and region unlock on attempt 3, Pokédex category on attempt 5, and starting letter plus clue on attempt 7. Practice mode lets you drill any single generation anytime.',
+              'Below the search bar sit three optional hint icons (habitat & region, Pokédex category, and starting letter plus clue). Toggle any of them on when stuck, or keep all three hidden for a pure deduction challenge.',
             ],
           },
         ],
@@ -715,7 +715,7 @@ export function getHomeSeoContent(locale: Locale): {
       cards: [
         {
           title: 'Cómo se juega al modo Clásico',
-          body: 'Introduce cualquier Pokémon de las 9 generaciones en el buscador. Tras cada intento, la tabla compara Tipo 1, Tipo 2, Generación, Color, Etapa evolutiva, Altura y Peso con marcas verdes (exacto), ámbar (parcial) y flechas direccionales. Tienes 8 intentos diarios y pistas automáticas en los turnos 3, 5 y 7.',
+          body: 'Introduce cualquier Pokémon de las 9 generaciones en el buscador. Tras cada intento, la tabla compara Tipo 1, Tipo 2, Generación, Color, Etapa evolutiva, Altura y Peso con marcas verdes (exacto), ámbar (parcial) y flechas direccionales. Tienes 8 intentos diarios y 3 iconos de pista opcionales para usar solo si lo deseas.',
         },
         {
           title: 'Qué tipos de retos y preguntas encontrarás',
@@ -762,7 +762,7 @@ export function getHomeSeoContent(locale: Locale): {
     cards: [
       {
         title: 'How to play Classic mode',
-        body: 'Search any Pokémon across all 9 generations. Each guess compares Type 1, Type 2, Generation, Color, Evolution Stage, Height, and Weight with exact green matches, amber partial clues, and directional arrows. You get 8 daily attempts with hints unlocking on attempts 3, 5, and 7.',
+        body: 'Search any Pokémon across all 9 generations. Each guess compares Type 1, Type 2, Generation, Color, Evolution Stage, Height, and Weight with exact green matches, amber partial clues, and directional arrows. You get 8 daily attempts plus 3 optional hint icons you can toggle anytime.',
       },
       {
         title: 'Three daily challenge formats',
