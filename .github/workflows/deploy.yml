@@ -26,6 +26,7 @@ jobs:
         env:
           BASE_PATH: /Pokeday/
           VITE_SITE_URL: https://sergiocxt.github.io/Pokeday
+          VITE_GA4_MEASUREMENT_ID: G-64EHD24WL7
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
