@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   ADSTERRA_CONFIG,
   AdConsentState,
@@ -34,40 +34,92 @@ const BANNER_728_SRCDOC = `<!doctype html>
   </body>
 </html>`;
 
+const NATIVE_BANNER_SRCDOC = `<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        background: transparent;
+        overflow: hidden;
+      }
+      #${ADSTERRA_CONFIG.nativeContainerId} {
+        width: 100%;
+        min-height: 100px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="${ADSTERRA_CONFIG.nativeContainerId}"></div>
+    <script async fetchpriority="high" data-cfasync="false" src="${ADSTERRA_CONFIG.nativeScriptSrc}"></script>
+    <script>
+      (function () {
+        var lastHeight = 0;
+        function reportHeight() {
+          var root = document.getElementById('${ADSTERRA_CONFIG.nativeContainerId}');
+          var h = Math.max(
+            root ? root.scrollHeight : 0,
+            document.body ? document.body.scrollHeight : 0
+          );
+          if (h > 0 && Math.abs(h - lastHeight) > 4) {
+            lastHeight = h;
+            window.parent.postMessage({ type: 'pokeday-native-ad-height', height: h }, '*');
+          }
+        }
+        if (typeof ResizeObserver !== 'undefined') {
+          var ro = new ResizeObserver(reportHeight);
+          ro.observe(document.documentElement);
+          if (document.body) ro.observe(document.body);
+        }
+        if (typeof MutationObserver !== 'undefined') {
+          var mo = new MutationObserver(reportHeight);
+          mo.observe(document.documentElement, { childList: true, subtree: true, attributes: true });
+        }
+        window.addEventListener('load', reportHeight);
+        setTimeout(reportHeight, 500);
+        setTimeout(reportHeight, 1500);
+      })();
+    </script>
+  </body>
+</html>`;
+
 function AdsterraNativeUnit() {
-  const containerRef = useRef<HTMLDivElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+  const [height, setHeight] = useState(120);
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    // Reset container and re-inject script so SPA navigation mounts cleanly
-    el.innerHTML = '';
-    const existing = document.querySelector<HTMLScriptElement>(
-      `script[data-adsterra-native="${ADSTERRA_CONFIG.nativeContainerId}"]`
-    );
-    if (existing) {
-      existing.remove();
-    }
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.setAttribute('fetchpriority', 'high');
-    script.setAttribute('data-cfasync', 'false');
-    script.setAttribute('data-adsterra-native', ADSTERRA_CONFIG.nativeContainerId);
-    script.src = ADSTERRA_CONFIG.nativeScriptSrc;
-    document.body.appendChild(script);
-
-    return () => {
-      script.remove();
+    const onMessage = (event: MessageEvent) => {
+      if (!iframeRef.current || event.source !== iframeRef.current.contentWindow) return;
+      const data = event.data;
+      if (
+        data &&
+        typeof data === 'object' &&
+        data.type === 'pokeday-native-ad-height' &&
+        typeof data.height === 'number' &&
+        Number.isFinite(data.height)
+      ) {
+        const clamped = Math.min(480, Math.max(100, Math.ceil(data.height)));
+        setHeight(clamped);
+      }
     };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
   }, []);
 
   return (
-    <div
-      ref={containerRef}
-      id={ADSTERRA_CONFIG.nativeContainerId}
-      className="w-full min-h-[100px]"
+    <iframe
+      ref={iframeRef}
+      title="Advertisement"
+      srcDoc={NATIVE_BANNER_SRCDOC}
+      loading="eager"
+      scrolling="no"
+      frameBorder={0}
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      className="block w-full border-0 bg-transparent transition-[height] duration-150"
+      style={{ height: `${height}px` }}
     />
   );
 }
