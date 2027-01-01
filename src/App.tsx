@@ -6,6 +6,7 @@ import {
   getCountdownToMidnight,
   getDailyClassicTarget,
   getDailySilhouetteTarget,
+  getDailyWordleTarget,
   getDayNumber,
   getTodayDateKey,
 } from './utils/daily';
@@ -16,6 +17,7 @@ import { SUPPORTED_LOCALES } from './i18n/types';
 import { Header } from './components/Header';
 import { ClassicMode } from './components/ClassicMode';
 import { SilhouetteMode } from './components/SilhouetteMode';
+import { WordleMode } from './components/WordleMode';
 import { TriviaMode } from './components/TriviaMode';
 import { StatsView } from './components/StatsView';
 import { HowToPlayModal } from './components/HowToPlayModal';
@@ -171,6 +173,10 @@ export default function App() {
   );
   const dailyClassicTarget = useMemo(() => getDailyClassicTarget(todayKey), [todayKey]);
   const dailySilhouetteTarget = useMemo(() => getDailySilhouetteTarget(todayKey), [todayKey]);
+  const dailyWordleTarget = useMemo(
+    () => getDailyWordleTarget(todayKey, locale),
+    [todayKey, locale]
+  );
   const dailyTrivia = useMemo(() => generateDailyTrivia(todayKey, locale), [todayKey, locale]);
 
   const classicRecord = progress.classic[todayKey] ?? {
@@ -186,6 +192,18 @@ export default function App() {
     status: 'playing' as const,
     targetId: dailySilhouetteTarget.id,
   };
+
+  const savedWordle = progress.wordle[todayKey];
+  const wordleRecord =
+    savedWordle && savedWordle.targetWord === dailyWordleTarget.word
+      ? savedWordle
+      : {
+          dateKey: todayKey,
+          targetId: dailyWordleTarget.pokemon.id,
+          targetWord: dailyWordleTarget.word,
+          guesses: [],
+          status: 'playing' as const,
+        };
 
   const triviaRecord = progress.trivia[todayKey] ?? {
     dateKey: todayKey,
@@ -265,6 +283,51 @@ export default function App() {
             guessIds: nextGuessIds,
             status: nextStatus,
             targetId: dailySilhouetteTarget.id,
+          },
+        },
+        history: nextHistory,
+      };
+    });
+  };
+
+  const handleGuessWordle = (guessWord: string, won: boolean, lost: boolean) => {
+    trackEvent('quiz_guess', { mode: 'wordle', won, lost });
+    if (won || lost) {
+      trackEvent('quiz_complete', { mode: 'wordle', result: won ? 'win' : 'loss' });
+    }
+    setProgress((prev) => {
+      const prevRec = prev.wordle[todayKey];
+      const existing =
+        prevRec && prevRec.targetWord === dailyWordleTarget.word
+          ? prevRec
+          : {
+              dateKey: todayKey,
+              targetId: dailyWordleTarget.pokemon.id,
+              targetWord: dailyWordleTarget.word,
+              guesses: [],
+              status: 'playing' as const,
+            };
+      if (existing.status !== 'playing') return prev;
+      const nextGuesses = [...existing.guesses, guessWord];
+      const nextStatus: 'playing' | 'won' | 'lost' = won ? 'won' : lost ? 'lost' : 'playing';
+      const nextHistory = { ...prev.history };
+      if (nextStatus !== 'playing') {
+        nextHistory[todayKey] = {
+          ...nextHistory[todayKey],
+          wordle: nextStatus,
+          wordleAttempts: nextGuesses.length,
+        };
+      }
+      return {
+        ...prev,
+        wordle: {
+          ...prev.wordle,
+          [todayKey]: {
+            dateKey: todayKey,
+            targetId: dailyWordleTarget.pokemon.id,
+            targetWord: dailyWordleTarget.word,
+            guesses: nextGuesses,
+            status: nextStatus,
           },
         },
         history: nextHistory,
@@ -389,6 +452,22 @@ export default function App() {
                 status={silhouetteRecord.status}
                 soundEnabled={true}
                 onGuessDaily={handleGuessSilhouette}
+                onNotify={notify}
+                onGoToTrivia={() => handleSelectMode('wordle')}
+                adConsent={adConsent}
+              />
+            )}
+
+            {activeMode === 'wordle' && (
+              <WordleMode
+                dayNumber={dayNumber}
+                dateFormatted={dateFormatted}
+                countdown={countdown}
+                dailyTarget={dailyWordleTarget.pokemon}
+                dailyWord={dailyWordleTarget.word}
+                guesses={wordleRecord.guesses}
+                status={wordleRecord.status}
+                onGuessDaily={handleGuessWordle}
                 onNotify={notify}
                 onGoToTrivia={() => handleSelectMode('trivia')}
                 adConsent={adConsent}

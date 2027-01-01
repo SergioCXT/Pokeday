@@ -383,7 +383,7 @@ export function SilhouetteMode({
                     onClick={onGoToTrivia}
                     className="retro-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-[#2554b0] text-[#fbf8ee] text-xs font-bold cursor-pointer"
                   >
-                    <span>{t.silhouette.goToTrivia}</span>
+                    <span>{`${t.common.next}: ${t.nav.wordle}`}</span>
                   </button>
                 )}
               </div>

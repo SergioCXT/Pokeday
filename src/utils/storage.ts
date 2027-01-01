@@ -6,6 +6,7 @@ export function getDefaultProgress(): StoredProgress {
   return {
     classic: {},
     silhouette: {},
+    wordle: {},
     trivia: {},
     history: {},
     soundEnabled: true,
@@ -21,6 +22,7 @@ export function loadProgress(): StoredProgress {
     return {
       classic: parsed.classic ?? {},
       silhouette: parsed.silhouette ?? {},
+      wordle: parsed.wordle ?? {},
       trivia: parsed.trivia ?? {},
       history: parsed.history ?? {},
       soundEnabled: true,
@@ -47,7 +49,7 @@ export function calculateStreak(history: StoredProgress['history'], todayKey: st
   const completedKeys = Object.keys(history)
     .filter((k) => {
       const h = history[k];
-      return Boolean(h.classic || h.silhouette || h.triviaScore !== undefined);
+      return Boolean(h.classic || h.silhouette || h.wordle || h.triviaScore !== undefined);
     })
     .sort();
 

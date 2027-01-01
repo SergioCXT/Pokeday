@@ -6,6 +6,7 @@ export interface Translations {
   nav: {
     classic: string;
     silhouette: string;
+    wordle: string;
     trivia: string;
     stats: string;
     howToPlay: string;
@@ -99,6 +100,23 @@ export interface Translations {
     enableZoom: string;
     shareHeader: string;
   };
+  wordle: {
+    title: string;
+    subtitle: string;
+    modeLabel: string;
+    incompleteWord: string;
+    lettersCount: (count: number) => string;
+    realPokemonTag: string;
+    hintRegion: string;
+    hintTypes: string;
+    hintClue: string;
+    wonBanner: string;
+    lostBanner: string;
+    playAnother: string;
+    goToTrivia: string;
+    enterKey: string;
+    deleteKey: string;
+  };
   trivia: {
     title: string;
     answeredCount: string;
@@ -150,6 +168,7 @@ export interface Translations {
     colDate: string;
     colClassic: string;
     colSilhouette: string;
+    colWordle: string;
     colTrivia: string;
   };
   help: {
@@ -165,6 +184,8 @@ export interface Translations {
     legendLower: string;
     silhouetteTitle: string;
     silhouetteBody: string;
+    wordleTitle: string;
+    wordleBody: string;
     triviaTitle: string;
     triviaBody: string;
   };
@@ -194,6 +215,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     nav: {
       classic: 'Classic',
       silhouette: 'Silhouette',
+      wordle: 'Wordle',
       trivia: 'Trivia',
       stats: 'Stats',
       howToPlay: 'How to play',
@@ -287,6 +309,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       enableZoom: 'Enable zoom',
       shareHeader: 'POKEDAY',
     },
+    wordle: {
+      title: 'PokéWordle',
+      subtitle: 'Guess the hidden Pokémon name letter by letter in 6 attempts.',
+      modeLabel: 'WORDLE',
+      incompleteWord: 'Enter all letters first',
+      lettersCount: (count) => `${count} letters`,
+      realPokemonTag: 'Valid Pokémon',
+      hintRegion: 'Region & gen',
+      hintTypes: 'Types',
+      hintClue: 'Pokédex clue',
+      wonBanner: 'SOLVED IN',
+      lostBanner: 'THE POKÉMON WAS',
+      playAnother: 'Play another',
+      goToTrivia: 'Go to Trivia',
+      enterKey: 'ENTER',
+      deleteKey: 'Delete',
+    },
     trivia: {
       title: 'Daily Trivia',
       answeredCount: 'answered',
@@ -340,13 +379,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colDate: 'DATE',
       colClassic: 'CLASSIC',
       colSilhouette: 'SILHOUETTE',
+      colWordle: 'WORDLE',
       colTrivia: 'TRIVIA',
     },
     help: {
       title: 'Manual · How to play',
       introBefore: 'POKEDAY includes all ',
       introBold: '1,025 official Pokémon',
-      introAfter: ' across 9 generations (Kanto to Paldea). Three daily challenges reset every midnight.',
+      introAfter: ' across 9 generations (Kanto to Paldea). Four daily challenges reset every midnight.',
       classicTitle: '01. Classic (8 attempts)',
       classicBody: 'Enter a Pokémon name or Pokédex number to compare its traits against today’s target:',
       legendExact: 'Exact match',
@@ -355,7 +395,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendLower: 'Target is lower',
       silhouetteTitle: '02. Silhouette (6 attempts)',
       silhouetteBody: 'Identify the hidden sprite on the LCD screen. Each wrong guess zooms out and unlocks a new Pokédex clue.',
-      triviaTitle: '03. Daily Trivia (5 questions)',
+      wordleTitle: '03. Wordle (6 attempts)',
+      wordleBody: 'Guess the Pokémon’s name letter by letter (4–9 letters, no accents). Green = exact spot, amber = wrong spot, gray = not in the name.',
+      triviaTitle: '04. Daily Trivia (5 questions)',
       triviaBody: 'Daily questions generated from real type matchups, regions, categories, heights, weights, and Pokédex entries.',
     },
     ads: {
@@ -386,6 +428,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     nav: {
       classic: 'Clásico',
       silhouette: 'Silueta',
+      wordle: 'Wordle',
       trivia: 'Trivia',
       stats: 'Estadísticas',
       howToPlay: 'Cómo jugar',
@@ -479,6 +522,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       enableZoom: 'Activar zoom',
       shareHeader: 'POKEDAY',
     },
+    wordle: {
+      title: 'PokéWordle',
+      subtitle: 'Adivina el nombre del Pokémon letra a letra en 6 intentos.',
+      modeLabel: 'WORDLE',
+      incompleteWord: 'Completa todas las letras',
+      lettersCount: (count) => `${count} letras`,
+      realPokemonTag: 'Pokémon real',
+      hintRegion: 'Región y gen.',
+      hintTypes: 'Tipos',
+      hintClue: 'Pista Pokédex',
+      wonBanner: 'ADIVINADO EN',
+      lostBanner: 'EL POKÉMON ERA',
+      playAnother: 'Jugar otro',
+      goToTrivia: 'Ir a Trivia',
+      enterKey: 'ENTRAR',
+      deleteKey: 'Borrar',
+    },
     trivia: {
       title: 'Trivia diaria',
       answeredCount: 'respondidas',
@@ -532,13 +592,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colDate: 'FECHA',
       colClassic: 'CLÁSICO',
       colSilhouette: 'SILUETA',
+      colWordle: 'WORDLE',
       colTrivia: 'TRIVIA',
     },
     help: {
       title: 'Manual · Cómo jugar',
       introBefore: 'POKEDAY incluye los ',
       introBold: '1.025 Pokémon oficiales',
-      introAfter: ' de las 9 generaciones (Kanto a Paldea). Cada medianoche se renuevan tres retos diarios.',
+      introAfter: ' de las 9 generaciones (Kanto a Paldea). Cada medianoche se renuevan cuatro retos diarios.',
       classicTitle: '01. Clásico (8 intentos)',
       classicBody: 'Escribe el nombre o número de Pokédex de cualquier Pokémon para comparar sus datos con el objetivo:',
       legendExact: 'Coincide exacto',
@@ -547,7 +608,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendLower: 'Objetivo menor',
       silhouetteTitle: '02. Silueta (6 intentos)',
       silhouetteBody: 'Identifica el sprite misterioso en la pantalla LCD. Cada fallo aleja el zoom y libera una nueva pista de la Pokédex.',
-      triviaTitle: '03. Trivia diaria (5 preguntas)',
+      wordleTitle: '03. Wordle (6 intentos)',
+      wordleBody: 'Adivina el nombre del Pokémon letra a letra (4–9 letras, sin tildes). Verde = sitio exacto, ámbar = está en otra posición, gris = no aparece.',
+      triviaTitle: '04. Trivia diaria (5 preguntas)',
       triviaBody: 'Preguntas generadas a diario sobre debilidades de tipo, regiones, categorías, medidas y descripciones oficiales.',
     },
     ads: {
@@ -578,6 +641,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     nav: {
       classic: 'Classique',
       silhouette: 'Silhouette',
+      wordle: 'Wordle',
       trivia: 'Trivia',
       stats: 'Stats',
       howToPlay: 'Règles',
@@ -671,6 +735,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       enableZoom: 'Activer le zoom',
       shareHeader: 'POKEDAY',
     },
+    wordle: {
+      title: 'PokéWordle',
+      subtitle: 'Devinez le nom du Pokémon lettre par lettre en 6 essais.',
+      modeLabel: 'WORDLE',
+      incompleteWord: 'Complétez toutes les lettres',
+      lettersCount: (count) => `${count} lettres`,
+      realPokemonTag: 'Pokémon valide',
+      hintRegion: 'Région et gén.',
+      hintTypes: 'Types',
+      hintClue: 'Indice Pokédex',
+      wonBanner: 'TROUVÉ EN',
+      lostBanner: 'LE POKÉMON ÉTAIT',
+      playAnother: 'Rejouer',
+      goToTrivia: 'Aller au Trivia',
+      enterKey: 'ENTRÉE',
+      deleteKey: 'Effacer',
+    },
     trivia: {
       title: 'Trivia du jour',
       answeredCount: 'répondues',
@@ -724,13 +805,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colDate: 'DATE',
       colClassic: 'CLASSIQUE',
       colSilhouette: 'SILHOUETTE',
+      colWordle: 'WORDLE',
       colTrivia: 'TRIVIA',
     },
     help: {
       title: 'Manuel · Comment jouer',
       introBefore: 'POKEDAY inclut les ',
       introBold: '1 025 Pokémon officiels',
-      introAfter: ' des 9 générations (de Kanto à Paldea). Trois défis sont renouvelés chaque nuit.',
+      introAfter: ' des 9 générations (de Kanto à Paldea). Quatre défis sont renouvelés chaque nuit.',
       classicTitle: '01. Classique (8 essais)',
       classicBody: 'Entrez un Pokémon pour comparer ses caractéristiques avec la cible du jour :',
       legendExact: 'Exact',
@@ -739,7 +821,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendLower: 'Plus petit',
       silhouetteTitle: '02. Silhouette (6 essais)',
       silhouetteBody: 'Identifiez le sprite sur l’écran LCD. Chaque erreur dézoome et révèle un nouvel indice.',
-      triviaTitle: '03. Trivia du jour (5 questions)',
+      wordleTitle: '03. Wordle (6 essais)',
+      wordleBody: 'Devinez le nom du Pokémon lettre par lettre (4–9 lettres, sans accents). Vert = bonne place, ambre = présent, gris = absent.',
+      triviaTitle: '04. Trivia du jour (5 questions)',
       triviaBody: 'Questions quotidiennes sur les types, régions, catégories, tailles et entrées du Pokédex.',
     },
     ads: {
@@ -770,6 +854,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     nav: {
       classic: 'Clássico',
       silhouette: 'Silhueta',
+      wordle: 'Wordle',
       trivia: 'Trivia',
       stats: 'Stats',
       howToPlay: 'Como jogar',
@@ -863,6 +948,23 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       enableZoom: 'Ativar zoom',
       shareHeader: 'POKEDAY',
     },
+    wordle: {
+      title: 'PokéWordle',
+      subtitle: 'Adivinhe o nome do Pokémon letra por letra em 6 tentativas.',
+      modeLabel: 'WORDLE',
+      incompleteWord: 'Preencha todas as letras',
+      lettersCount: (count) => `${count} letras`,
+      realPokemonTag: 'Pokémon real',
+      hintRegion: 'Região e ger.',
+      hintTypes: 'Tipos',
+      hintClue: 'Pista Pokédex',
+      wonBanner: 'ACERTOU EM',
+      lostBanner: 'O POKÉMON ERA',
+      playAnother: 'Jogar outro',
+      goToTrivia: 'Ir para Trivia',
+      enterKey: 'ENTRAR',
+      deleteKey: 'Apagar',
+    },
     trivia: {
       title: 'Trivia diária',
       answeredCount: 'respondidas',
@@ -916,13 +1018,14 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colDate: 'DATA',
       colClassic: 'CLÁSSICO',
       colSilhouette: 'SILHUETA',
+      colWordle: 'WORDLE',
       colTrivia: 'TRIVIA',
     },
     help: {
       title: 'Manual · Como jogar',
       introBefore: 'POKEDAY inclui todos os ',
       introBold: '1.025 Pokémon oficiais',
-      introAfter: ' das 9 gerações (Kanto a Paldea). Três desafios são renovados toda meia-noite.',
+      introAfter: ' das 9 gerações (Kanto a Paldea). Quatro desafios são renovados toda meia-noite.',
       classicTitle: '01. Clássico (8 tentativas)',
       classicBody: 'Digite o nome ou número da Pokédex para comparar os atributos com o alvo:',
       legendExact: 'Igual',
@@ -931,7 +1034,9 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       legendLower: 'Alvo menor',
       silhouetteTitle: '02. Silhueta (6 tentativas)',
       silhouetteBody: 'Identifique o sprite escondido na tela LCD. Cada erro afasta o zoom e libera uma nova pista.',
-      triviaTitle: '03. Trivia diária (5 perguntas)',
+      wordleTitle: '03. Wordle (6 tentativas)',
+      wordleBody: 'Adivinhe o nome do Pokémon letra por letra (4–9 letras, sem acentos). Verde = posição certa, âmbar = presente, cinza = ausente.',
+      triviaTitle: '04. Trivia diária (5 perguntas)',
       triviaBody: 'Perguntas diárias sobre tipos, regiões, categorias, tamanhos e registros da Pokédex.',
     },
     ads: {

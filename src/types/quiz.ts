@@ -75,7 +75,7 @@ export interface TriviaQuestion {
   relatedPokemonId?: number;
 }
 
-export type ModeId = 'classic' | 'silhouette' | 'trivia' | 'stats';
+export type ModeId = 'classic' | 'silhouette' | 'wordle' | 'trivia' | 'stats';
 
 export interface ClassicRecord {
   dateKey: string;
@@ -98,11 +98,23 @@ export interface TriviaRecord {
   score: number;
 }
 
+export type WordleLetterStatus = 'correct' | 'present' | 'absent';
+
+export interface WordleRecord {
+  dateKey: string;
+  targetId: number;
+  targetWord: string;
+  guesses: string[];
+  status: 'playing' | 'won' | 'lost';
+}
+
 export interface DailyHistoryEntry {
   classic?: 'won' | 'lost';
   classicAttempts?: number;
   silhouette?: 'won' | 'lost';
   silhouetteAttempts?: number;
+  wordle?: 'won' | 'lost';
+  wordleAttempts?: number;
   triviaScore?: number;
   triviaTotal?: number;
 }
@@ -110,6 +122,7 @@ export interface DailyHistoryEntry {
 export interface StoredProgress {
   classic: Record<string, ClassicRecord>;
   silhouette: Record<string, SilhouetteRecord>;
+  wordle: Record<string, WordleRecord>;
   trivia: Record<string, TriviaRecord>;
   history: Record<string, DailyHistoryEntry>;
   soundEnabled: boolean;

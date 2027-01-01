@@ -87,6 +87,11 @@ export function HowToPlayModal({ open, onClose }: HowToPlayModalProps) {
           </div>
 
           <div className="pt-4 border-t-2 border-[var(--border-subtle)]">
+            <h3 className="text-sm font-bold text-[var(--ink)]">{t.help.wordleTitle}</h3>
+            <p className="mt-1 text-[var(--ink-muted)] leading-relaxed">{t.help.wordleBody}</p>
+          </div>
+
+          <div className="pt-4 border-t-2 border-[var(--border-subtle)]">
             <h3 className="text-sm font-bold text-[var(--ink)]">{t.help.triviaTitle}</h3>
             <p className="mt-1 text-[var(--ink-muted)] leading-relaxed">{t.help.triviaBody}</p>
           </div>

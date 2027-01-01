@@ -17,6 +17,7 @@ export function Header({ activeMode, onSelectMode, onOpenHelp, theme, onToggleTh
   const navItems: { id: ModeId; label: string }[] = [
     { id: 'classic', label: t.nav.classic },
     { id: 'silhouette', label: t.nav.silhouette },
+    { id: 'wordle', label: t.nav.wordle },
     { id: 'trivia', label: t.nav.trivia },
     { id: 'stats', label: t.nav.stats },
   ];
@@ -41,10 +42,10 @@ export function Header({ activeMode, onSelectMode, onOpenHelp, theme, onToggleTh
           POKEDAY
         </a>
 
-        {/* Zone 2: 4 concise single-line nav links */}
+        {/* Zone 2: 5 concise single-line nav links */}
         <nav
           aria-label="Game modes"
-          className="hidden md:flex items-center gap-7 text-xs font-bold tracking-wide"
+          className="hidden md:flex items-center gap-5 lg:gap-7 text-xs font-bold tracking-wide"
           style={{ fontFamily: 'var(--font-display)' }}
         >
           {navItems.map((item) => {
@@ -110,13 +111,13 @@ export function Header({ activeMode, onSelectMode, onOpenHelp, theme, onToggleTh
               key={item.id}
               type="button"
               onClick={() => onSelectMode(item.id)}
-              className={`relative flex-1 py-2.5 text-[10px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
+              className={`relative flex-1 py-2.5 px-0.5 text-[9px] sm:text-[10px] font-bold whitespace-nowrap transition-colors cursor-pointer ${
                 isActive ? 'text-[#f4a216]' : 'text-[#fbf8ee]/85'
               }`}
             >
               {item.label}
               {isActive && (
-                <span aria-hidden="true" className="absolute inset-x-2 bottom-0 h-[3px] bg-[#f4a216]" />
+                <span aria-hidden="true" className="absolute inset-x-1.5 bottom-0 h-[3px] bg-[#f4a216]" />
               )}
             </button>
           );

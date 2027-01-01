@@ -5,6 +5,7 @@ import {
   PokemonEntry,
   PokemonType,
   TriviaQuestion,
+  WordleLetterStatus,
 } from '../types/quiz';
 import { POKEMON_LIST } from '../data/pokemonData';
 import { TYPE_META, getTypeMultiplier } from '../data/typeMeta';
@@ -90,6 +91,109 @@ export function getDailySilhouetteTarget(dateKey: string): PokemonEntry {
     idx = (idx + 17) % POKEMON_LIST.length;
   }
   return POKEMON_LIST[idx];
+}
+
+export function normalizeWordleWord(name: string): string {
+  return name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toUpperCase();
+}
+
+export function isValidWordlePokemonName(rawName: string): boolean {
+  const normalized = normalizeWordleWord(rawName);
+  return /^[A-Z]{4,9}$/.test(normalized);
+}
+
+export function getWordlePool(locale: Locale, generationFilter?: number | null): PokemonEntry[] {
+  return POKEMON_LIST.filter((p) => {
+    if (generationFilter && p.generation !== generationFilter) return false;
+    const localName = getLocalizedPokemonMeta(p, locale).name;
+    return isValidWordlePokemonName(localName);
+  });
+}
+
+export function getDailyWordleTarget(dateKey: string, locale: Locale): {
+  pokemon: PokemonEntry;
+  word: string;
+} {
+  const pool = getWordlePool(locale);
+  const classic = getDailyClassicTarget(dateKey);
+  const silhouette = getDailySilhouetteTarget(dateKey);
+  const rng = createRng(hashString(`pokedia-wordle-${dateKey}`));
+  let idx = Math.floor(rng() * pool.length);
+  for (let step = 0; step < 5; step++) {
+    const candidate = pool[idx];
+    if (candidate.id !== classic.id && candidate.id !== silhouette.id) break;
+    idx = (idx + 23) % pool.length;
+  }
+  const pokemon = pool[idx] ?? POKEMON_LIST[0];
+  return {
+    pokemon,
+    word: normalizeWordleWord(getLocalizedPokemonMeta(pokemon, locale).name),
+  };
+}
+
+export function getRandomWordleTarget(
+  locale: Locale,
+  excludeId?: number,
+  generationFilter?: number | null
+): { pokemon: PokemonEntry; word: string } {
+  const filtered = getWordlePool(locale, generationFilter).filter((p) =>
+    excludeId ? p.id !== excludeId : true
+  );
+  const pool = filtered.length > 0 ? filtered : getWordlePool(locale);
+  const pokemon = pool[Math.floor(Math.random() * pool.length)];
+  return {
+    pokemon,
+    word: normalizeWordleWord(getLocalizedPokemonMeta(pokemon, locale).name),
+  };
+}
+
+export function evaluateWordleGuess(guessRaw: string, targetRaw: string): WordleLetterStatus[] {
+  const guess = normalizeWordleWord(guessRaw);
+  const target = normalizeWordleWord(targetRaw);
+  const result: WordleLetterStatus[] = Array(target.length).fill('absent');
+  const remaining: Record<string, number> = {};
+
+  // Pass 1: exact matches
+  for (let i = 0; i < target.length; i++) {
+    if (guess[i] === target[i]) {
+      result[i] = 'correct';
+    } else {
+      remaining[target[i]] = (remaining[target[i]] ?? 0) + 1;
+    }
+  }
+
+  // Pass 2: present in another slot
+  for (let i = 0; i < target.length; i++) {
+    if (result[i] === 'correct') continue;
+    const ch = guess[i];
+    if ((remaining[ch] ?? 0) > 0) {
+      result[i] = 'present';
+      remaining[ch] -= 1;
+    }
+  }
+
+  return result;
+}
+
+export function buildWordleShareText(
+  dayNumber: number,
+  guesses: string[],
+  targetWord: string,
+  won: boolean,
+  maxAttempts: number,
+  locale: Locale
+): string {
+  const modeName = TRANSLATIONS[locale].nav.wordle;
+  const header = `POKEDAY #${dayNumber} · ${modeName} ${won ? guesses.length : 'X'}/${maxAttempts}`;
+  const rows = guesses.map((g) =>
+    evaluateWordleGuess(g, targetWord)
+      .map((s) => (s === 'correct' ? '🟩' : s === 'present' ? '🟨' : '⬛'))
+      .join('')
+  );
+  return [header, ...rows].join('\n');
 }
 
 export function getRandomPokemon(excludeId?: number, generationFilter?: number | null): PokemonEntry {
@@ -335,7 +439,8 @@ export function buildFullDailyShareText(
   locale: Locale,
   classicText?: { attempts: number; won: boolean; max: number },
   silhouetteText?: { attempts: number; won: boolean; max: number },
-  triviaText?: { score: number; total: number }
+  triviaText?: { score: number; total: number },
+  wordleText?: { attempts: number; won: boolean; max: number }
 ): string {
   const nav = TRANSLATIONS[locale].nav;
   const lines = [`POKEDAY #${dayNumber}`];
@@ -346,6 +451,9 @@ export function buildFullDailyShareText(
     lines.push(
       `${nav.silhouette}: ${silhouetteText.won ? silhouetteText.attempts : 'X'}/${silhouetteText.max}`
     );
+  }
+  if (wordleText) {
+    lines.push(`${nav.wordle}: ${wordleText.won ? wordleText.attempts : 'X'}/${wordleText.max}`);
   }
   if (triviaText) {
     lines.push(`${nav.trivia}: ${triviaText.score}/${triviaText.total}`);

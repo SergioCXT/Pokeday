@@ -49,6 +49,7 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
   const handleCopyDaily = async () => {
     const todayClassic = progress.classic[todayKey];
     const todaySil = progress.silhouette[todayKey];
+    const todayWordle = progress.wordle[todayKey];
     const todayTrivia = progress.trivia[todayKey];
     const text = buildFullDailyShareText(
       dayNumber,
@@ -61,6 +62,9 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
         : undefined,
       todayTrivia && todayTrivia.status === 'finished'
         ? { score: todayTrivia.score, total: 5 }
+        : undefined,
+      todayWordle && todayWordle.status !== 'playing'
+        ? { attempts: todayWordle.guesses.length, won: todayWordle.status === 'won', max: 6 }
         : undefined
     );
     try {
@@ -196,16 +200,17 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
             <table className="w-full text-left border-collapse text-sm">
               <thead>
                 <tr className="bg-[var(--bg-card-alt)] border-b-2 border-[var(--border)] text-[11px] font-mono font-bold text-[var(--ink)]">
-                  <th className="py-2.5 px-6">{t.stats.colDate}</th>
-                  <th className="py-2.5 px-4 text-center">{t.stats.colClassic}</th>
-                  <th className="py-2.5 px-4 text-center">{t.stats.colSilhouette}</th>
-                  <th className="py-2.5 px-6 text-right">{t.stats.colTrivia}</th>
+                  <th className="py-2.5 px-4 sm:px-6">{t.stats.colDate}</th>
+                  <th className="py-2.5 px-3 text-center">{t.stats.colClassic}</th>
+                  <th className="py-2.5 px-3 text-center">{t.stats.colSilhouette}</th>
+                  <th className="py-2.5 px-3 text-center">{t.stats.colWordle}</th>
+                  <th className="py-2.5 px-4 sm:px-6 text-right">{t.stats.colTrivia}</th>
                 </tr>
               </thead>
               <tbody className="divide-y-2 divide-[var(--border-subtle)] bg-[var(--bg-card)]">
                 {last14Days.map(({ key, label, entry }) => (
                   <tr key={key} className="hover:bg-[var(--bg-hover-row)] transition-colors">
-                    <td className="py-2.5 px-6 font-bold text-[var(--ink)] whitespace-nowrap text-xs sm:text-sm">
+                    <td className="py-2.5 px-4 sm:px-6 font-bold text-[var(--ink)] whitespace-nowrap text-xs sm:text-sm">
                       {label}
                       {key === todayKey && (
                         <span className="ml-2 text-[11px] font-mono text-[var(--ink-red)]">
@@ -213,7 +218,7 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
                         </span>
                       )}
                     </td>
-                    <td className="py-2.5 px-4 text-center">
+                    <td className="py-2.5 px-3 text-center">
                       {entry?.classic === 'won' ? (
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-green)] font-mono tabular-nums">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -228,7 +233,7 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
                         <Minus className="h-3.5 w-3.5 text-[var(--ink-subtle)] mx-auto" aria-hidden="true" />
                       )}
                     </td>
-                    <td className="py-2.5 px-4 text-center">
+                    <td className="py-2.5 px-3 text-center">
                       {entry?.silhouette === 'won' ? (
                         <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-green)] font-mono tabular-nums">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -243,7 +248,22 @@ export function StatsView({ dayNumber, todayKey, progress, onNotify }: StatsView
                         <Minus className="h-3.5 w-3.5 text-[var(--ink-subtle)] mx-auto" aria-hidden="true" />
                       )}
                     </td>
-                    <td className="py-2.5 px-6 text-right font-mono tabular-nums text-xs">
+                    <td className="py-2.5 px-3 text-center">
+                      {entry?.wordle === 'won' ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-green)] font-mono tabular-nums">
+                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                          {entry.wordleAttempts}/6
+                        </span>
+                      ) : entry?.wordle === 'lost' ? (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-red)] font-mono">
+                          <X className="h-3.5 w-3.5" aria-hidden="true" />
+                          X/6
+                        </span>
+                      ) : (
+                        <Minus className="h-3.5 w-3.5 text-[var(--ink-subtle)] mx-auto" aria-hidden="true" />
+                      )}
+                    </td>
+                    <td className="py-2.5 px-4 sm:px-6 text-right font-mono tabular-nums text-xs">
                       {entry?.triviaScore !== undefined ? (
                         <span className="font-bold text-[var(--ink)]">
                           {entry.triviaScore}/{entry.triviaTotal ?? 5}

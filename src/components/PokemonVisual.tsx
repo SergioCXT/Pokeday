@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PokemonEntry } from '../types/quiz';
 import { getOfficialArtworkUrl, getRetroSpriteUrl } from '../data/pokemonData';
 import { COLOR_SWATCH, TYPE_META } from '../data/typeMeta';
@@ -114,7 +114,7 @@ function BodyShapeSvg({
   }
 }
 
-export function PokemonVisual({
+function PokemonVisualInner({
   pokemon,
   silhouette = false,
   revealColor = false,
@@ -129,14 +129,33 @@ export function PokemonVisual({
     retroSprite ? 'sprite' : 'artwork'
   );
   const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    setSourceTier(retroSprite ? 'sprite' : 'artwork');
-    setLoaded(false);
-  }, [pokemon.id, retroSprite]);
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   const src =
     sourceTier === 'sprite' ? getRetroSpriteUrl(pokemon.id) : getOfficialArtworkUrl(pokemon.id);
+
+  const fallbackNextTier = () => {
+    setLoaded(false);
+    setSourceTier((prev) => {
+      if (prev === 'sprite') return 'artwork';
+      if (prev === 'artwork') return 'svg';
+      return 'svg';
+    });
+  };
+
+  // Handle cached images where onLoad may already have completed before listeners attached
+  useEffect(() => {
+    if (sourceTier === 'svg') return;
+    const img = imgRef.current;
+    if (!img) return;
+    if (img.complete) {
+      if (img.naturalWidth > 0) {
+        setLoaded(true);
+      } else {
+        fallbackNextTier();
+      }
+    }
+  }, [src, sourceTier]);
 
   const meta = getLocalizedPokemonMeta(pokemon, locale);
   const typeColor = TYPE_META[pokemon.type1].color;
@@ -146,15 +165,6 @@ export function PokemonVisual({
   const fillTone = silhouette && !revealColor ? '#1F2A14' : typeColor;
   const strokeTone = silhouette && !revealColor ? '#1F2A14' : '#1C1B18';
 
-  const handleError = () => {
-    setLoaded(false);
-    if (sourceTier === 'sprite') {
-      setSourceTier('artwork');
-    } else {
-      setSourceTier('svg');
-    }
-  };
-
   return (
     <div
       className={`relative flex items-center justify-center overflow-hidden select-none ${SIZE_CLASSES[size]} ${className}`}
@@ -162,14 +172,22 @@ export function PokemonVisual({
     >
       {!showFallback && (
         <img
+          ref={imgRef}
+          key={src}
           src={src}
           alt={silhouette ? t.nav.silhouette : meta.name}
           referrerPolicy="no-referrer"
-          loading={size === 'xl' ? 'eager' : 'lazy'}
+          loading="eager"
           decoding="async"
-          onLoad={() => setLoaded(true)}
-          onError={handleError}
-          className={`w-full h-full object-contain transition-all duration-200 ease-out ${
+          onLoad={(e) => {
+            if (e.currentTarget.naturalWidth > 0) {
+              setLoaded(true);
+            } else {
+              fallbackNextTier();
+            }
+          }}
+          onError={fallbackNextTier}
+          className={`w-full h-full object-contain transition-opacity duration-150 ease-out ${
             sourceTier === 'sprite' ? 'pixelated' : ''
           } ${loaded ? 'opacity-100' : 'opacity-0'}`}
           style={{
@@ -185,8 +203,8 @@ export function PokemonVisual({
 
       {(showFallback || !loaded) && (
         <div
-          className={`absolute inset-0 flex flex-col items-center justify-center transition-opacity duration-150 ${
-            showFallback ? 'opacity-100' : 'opacity-60'
+          className={`absolute inset-0 flex flex-col items-center justify-center pointer-events-none transition-opacity duration-150 ${
+            showFallback ? 'opacity-100' : 'opacity-50'
           }`}
           style={{
             backgroundColor: silhouette ? 'rgba(180, 195, 139, 0.45)' : 'transparent',
@@ -215,5 +233,14 @@ export function PokemonVisual({
         </div>
       )}
     </div>
+  );
+}
+
+export function PokemonVisual(props: PokemonVisualProps) {
+  return (
+    <PokemonVisualInner
+      key={`${props.pokemon.id}-${props.retroSprite ?? true ? 'retro' : 'hd'}`}
+      {...props}
+    />
   );
 }
