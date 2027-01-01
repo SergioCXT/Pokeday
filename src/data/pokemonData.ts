@@ -131,3 +131,24 @@ export function getOfficialArtworkUrl(id: number): string {
 export function getRetroSpriteUrl(id: number): string {
   return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
 }
+
+// Explicit evolutionary phase overrides for legendaries/mythicals that evolve
+const EVOLVING_LEGENDARY_PHASE: Record<number, number> = {
+  773: 2, // Silvally
+  790: 2, // Cosmoem
+  791: 3, // Solgaleo
+  792: 3, // Lunala
+  809: 2, // Melmetal
+  892: 2, // Urshifu
+};
+
+/**
+ * Returns the Pokémon's evolutionary phase (1, 2, or 3).
+ * Base Pokémon and single-stage legendaries/mythicals (e.g., Pichu, Latias) return 1.
+ */
+export function getEvolutionPhase(pokemon: PokemonEntry): number {
+  if (pokemon.stageOrder === 4) {
+    return EVOLVING_LEGENDARY_PHASE[pokemon.id] ?? 1;
+  }
+  return Math.min(3, Math.max(1, pokemon.stageOrder));
+}

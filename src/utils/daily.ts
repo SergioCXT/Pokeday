@@ -7,7 +7,7 @@ import {
   TriviaQuestion,
   WordleLetterStatus,
 } from '../types/quiz';
-import { POKEMON_LIST } from '../data/pokemonData';
+import { POKEMON_LIST, getEvolutionPhase } from '../data/pokemonData';
 import { TYPE_META, getTypeMultiplier } from '../data/typeMeta';
 import { Locale, getIntlLocale } from '../i18n/types';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -231,7 +231,7 @@ export function comparePokemon(guess: PokemonEntry, target: PokemonEntry): Guess
     type2: type2Status,
     generation: compareNumeric(guess.generation, target.generation),
     color: guess.color === target.color ? 'exact' : 'wrong',
-    stage: compareNumeric(guess.stageOrder, target.stageOrder),
+    stage: compareNumeric(getEvolutionPhase(guess), getEvolutionPhase(target)),
     height: compareNumeric(guess.height, target.height),
     weight: compareNumeric(guess.weight, target.weight),
     isCorrect: guess.id === target.id,

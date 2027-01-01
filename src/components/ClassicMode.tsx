@@ -13,18 +13,19 @@ import {
 } from 'lucide-react';
 import { Direction, GuessComparison, MatchStatus, PokemonEntry } from '../types/quiz';
 import { comparePokemon, buildClassicShareText, getRandomPokemon } from '../utils/daily';
-import { POKEMON_BY_ID, POKEMON_LIST } from '../data/pokemonData';
-import { COLOR_SWATCH } from '../data/typeMeta';
+import { POKEMON_BY_ID, POKEMON_LIST, getEvolutionPhase } from '../data/pokemonData';
+import { COLOR_SWATCH, TYPE_META } from '../data/typeMeta';
 import { useI18n } from '../i18n/I18nContext';
 import {
   getColorLabel,
   getHabitatLabel,
   getLocalizedPokemonMeta,
-  getStageLabel,
+  getRegionLabel,
   getTypeLabel,
 } from '../i18n/pokemonLabels';
 import { PokemonSearchInput } from './PokemonSearchInput';
 import { PokemonVisual } from './PokemonVisual';
+import { TypeIcon } from './TypeIcon';
 import { playGuessSound, playVictorySound, playWrongSound } from '../utils/sound';
 import { AdSlot } from './AdSlot';
 import { AdConsentState } from '../utils/ads';
@@ -487,10 +488,10 @@ export function ClassicMode({
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[790px] text-left border-collapse">
+            <table className="w-full min-w-[850px] text-left border-collapse">
               <thead>
                 <tr className="border-b-2 border-[var(--border)] bg-[var(--bg-header-strip)] text-[11px] font-bold text-[var(--ink)] font-mono">
-                  <th className="py-3 px-4 w-[200px]">{t.classic.colPokemon}</th>
+                  <th className="py-3 px-4 w-[195px]">{t.classic.colPokemon}</th>
                   <th className="py-3 px-2 text-center">{t.classic.colType1}</th>
                   <th className="py-3 px-2 text-center">{t.classic.colType2}</th>
                   <th className="py-3 px-2 text-center">{t.classic.colGen}</th>
@@ -530,6 +531,10 @@ export function ClassicMode({
                           className={`rounded-sm border-2 px-2 py-2.5 flex items-center justify-center gap-1.5 text-xs font-bold ${cellClasses(row.type1)}`}
                         >
                           <StatusMark status={row.type1} />
+                          <TypeIcon
+                            type={p.type1}
+                            color={row.type1 === 'wrong' ? TYPE_META[p.type1].color : undefined}
+                          />
                           <span className="truncate">
                             {getTypeLabel(p.type1, locale, t.common.none)}
                           </span>
@@ -541,6 +546,14 @@ export function ClassicMode({
                           className={`rounded-sm border-2 px-2 py-2.5 flex items-center justify-center gap-1.5 text-xs font-bold ${cellClasses(row.type2)}`}
                         >
                           <StatusMark status={row.type2} />
+                          <TypeIcon
+                            type={p.type2}
+                            color={
+                              row.type2 === 'wrong' && p.type2
+                                ? TYPE_META[p.type2].color
+                                : undefined
+                            }
+                          />
                           <span className="truncate">
                             {getTypeLabel(p.type2, locale, t.common.none)}
                           </span>
@@ -549,13 +562,18 @@ export function ClassicMode({
 
                       <td className="p-2">
                         <div
-                          className={`rounded-sm border-2 px-2 py-2.5 flex items-center justify-center gap-1 text-xs font-bold font-mono tabular-nums ${cellClasses(row.generation.status)}`}
+                          className={`rounded-sm border-2 px-2 py-1.5 flex flex-col items-center justify-center leading-tight ${cellClasses(row.generation.status)}`}
                         >
-                          <StatusMark
-                            status={row.generation.status}
-                            direction={row.generation.direction}
-                          />
-                          <span>G{p.generation}</span>
+                          <div className="flex items-center gap-1 text-xs font-bold font-mono tabular-nums">
+                            <StatusMark
+                              status={row.generation.status}
+                              direction={row.generation.direction}
+                            />
+                            <span>{p.generation}</span>
+                          </div>
+                          <span className="text-[10px] font-semibold opacity-90 truncate max-w-full">
+                            {getRegionLabel(p.generation, locale)}
+                          </span>
                         </div>
                       </td>
 
@@ -574,13 +592,13 @@ export function ClassicMode({
 
                       <td className="p-2">
                         <div
-                          className={`rounded-sm border-2 px-2 py-2.5 flex items-center justify-center gap-1 text-xs font-bold ${cellClasses(row.stage.status)}`}
+                          className={`rounded-sm border-2 px-2 py-2.5 flex items-center justify-center gap-1 text-sm font-bold font-mono tabular-nums ${cellClasses(row.stage.status)}`}
                         >
                           <StatusMark
                             status={row.stage.status}
                             direction={row.stage.direction}
                           />
-                          <span className="truncate">{getStageLabel(p.stage, locale)}</span>
+                          <span>{getEvolutionPhase(p)}</span>
                         </div>
                       </td>
 
