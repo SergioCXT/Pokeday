@@ -500,7 +500,12 @@ export default function App() {
               />
             )}
 
-            <AdSlot variant="footer" consent={adConsent} className="mt-8" />
+            <AdSlot
+              key={`footer-home-${activeMode}`}
+              variant="footer"
+              consent={adConsent}
+              className="mt-8"
+            />
 
             <HomeSeoContent onNavigate={navigate} />
           </>
@@ -513,7 +518,12 @@ export default function App() {
               onNavigate={navigate}
               onPlayMode={handleSelectMode}
             />
-            <AdSlot variant="footer" consent={adConsent} className="mt-8" />
+            <AdSlot
+              key={`footer-page-${route}`}
+              variant="footer"
+              consent={adConsent}
+              className="mt-8"
+            />
           </>
         )}
 
