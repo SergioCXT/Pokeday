@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, Copy, Delete, MapPin, RotateCcw, Tag } from 'lucide-react';
+import { BookOpen, Check, Copy, Delete, Lock, MapPin, RotateCcw, Tag } from 'lucide-react';
 import { PokemonEntry, WordleLetterStatus } from '../types/quiz';
 import {
   buildWordleShareText,
@@ -262,21 +262,19 @@ export function WordleMode({
     }
   };
 
-  const toggleHint = (index: number) => {
-    setOpenHints((prev) => ({ ...prev, [index]: !prev[index] }));
-  };
-
   const attemptsUsed = activeGuesses.length;
   const hints = [
     {
       key: 'region',
       icon: MapPin,
+      unlockAt: 2,
       label: t.wordle.hintRegion,
       value: `${activeMeta.region} (G${activeTarget.generation})`,
     },
     {
       key: 'types',
       icon: Tag,
+      unlockAt: 3,
       label: t.wordle.hintTypes,
       value: `${getTypeLabel(activeTarget.type1, locale, t.common.none)}${
         activeTarget.type2 ? ` / ${getTypeLabel(activeTarget.type2, locale, t.common.none)}` : ''
@@ -285,11 +283,24 @@ export function WordleMode({
     {
       key: 'clue',
       icon: BookOpen,
+      unlockAt: 4,
       label: t.wordle.hintClue,
       value: activeMeta.clue,
     },
   ];
-  const activeHints = hints.filter((_, idx) => Boolean(openHints[idx]));
+
+  const isHintUnlocked = (unlockAt: number) =>
+    activeStatus !== 'playing' || attemptsUsed >= unlockAt;
+
+  const toggleHint = (index: number) => {
+    const hint = hints[index];
+    if (!hint || !isHintUnlocked(hint.unlockAt)) return;
+    setOpenHints((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
+
+  const activeHints = hints.filter(
+    (hint, idx) => isHintUnlocked(hint.unlockAt) && Boolean(openHints[idx])
+  );
 
   // Keep long 8–9 letter rows crisp on narrow phones
   const tileSizeClass =
@@ -408,22 +419,39 @@ export function WordleMode({
             </span>
             {hints.map((hint, idx) => {
               const Icon = hint.icon;
-              const isOpen = Boolean(openHints[idx]);
+              const unlocked = isHintUnlocked(hint.unlockAt);
+              const remaining = Math.max(0, hint.unlockAt - attemptsUsed);
+              const isOpen = unlocked && Boolean(openHints[idx]);
+              const label = unlocked
+                ? hint.label
+                : `${hint.label} (${t.classic.unlocksIn} ${remaining})`;
               return (
                 <button
                   key={hint.key}
                   type="button"
+                  disabled={!unlocked}
                   onClick={() => toggleHint(idx)}
-                  aria-pressed={isOpen}
-                  aria-label={hint.label}
-                  title={hint.label}
-                  className={`retro-btn w-9 h-9 inline-flex items-center justify-center rounded-md cursor-pointer transition-colors ${
-                    isOpen
-                      ? 'bg-[#f4a216] text-[#1c1b18]'
-                      : 'bg-[var(--bg-card-alt)] text-[var(--ink)] hover:bg-[var(--bg-hover-row)]'
+                  aria-pressed={unlocked ? isOpen : undefined}
+                  aria-label={label}
+                  title={label}
+                  className={`retro-btn h-9 inline-flex items-center justify-center gap-1 rounded-md transition-colors ${
+                    !unlocked
+                      ? 'px-2 bg-[var(--bg-card-alt)] text-[var(--ink-subtle)] opacity-70 cursor-not-allowed'
+                      : isOpen
+                        ? 'w-9 bg-[#f4a216] text-[#1c1b18] cursor-pointer'
+                        : 'w-9 bg-[var(--bg-card-alt)] text-[var(--ink)] hover:bg-[var(--bg-hover-row)] cursor-pointer'
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {unlocked ? (
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <>
+                      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="text-[11px] font-mono font-bold tabular-nums">
+                        {remaining}
+                      </span>
+                    </>
+                  )}
                 </button>
               );
             })}

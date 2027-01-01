@@ -98,7 +98,7 @@ export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
   const slotId = variant === 'footer' ? config.footerSlot : config.resultSlot;
   const useAdSense =
     getActiveAdProvider() === 'adsense' && config.isConfigured && Boolean(slotId);
-  const canRenderLive = consent === 'accepted';
+  const canRenderLive = useAdSense ? consent === 'accepted' : consent !== 'declined';
 
   useEffect(() => {
     if (!useAdSense || !canRenderLive || pushedRef.current) return;

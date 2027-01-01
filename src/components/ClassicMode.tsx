@@ -5,6 +5,7 @@ import {
   BookOpen,
   Check,
   Copy,
+  Lock,
   MapPin,
   RotateCcw,
   Tag,
@@ -179,33 +180,43 @@ export function ClassicMode({
     }
   };
 
-  const toggleHint = (index: number) => {
-    setOpenHints((prev) => ({ ...prev, [index]: !prev[index] }));
-  };
-
   const attemptsUsed = activeGuessIds.length;
   const hints = [
     {
       key: 'habitat',
       icon: MapPin,
+      unlockAt: 2,
       label: t.classic.hintHabitat,
       value: `${getHabitatLabel(activeTarget.habitat, locale)} · ${activeMeta.region} (G${activeTarget.generation})`,
     },
     {
       key: 'category',
       icon: Tag,
+      unlockAt: 4,
       label: t.classic.hintCategory,
       value: `${t.classic.pokemonLabel}: ${activeMeta.category}`,
     },
     {
       key: 'entry',
       icon: BookOpen,
+      unlockAt: 6,
       label: t.classic.hintEntry,
       value: `${t.classic.startsWith} «${activeMeta.name[0]}» — ${activeMeta.clue}`,
     },
   ];
 
-  const activeHints = hints.filter((_, idx) => Boolean(openHints[idx]));
+  const isHintUnlocked = (unlockAt: number) =>
+    activeStatus !== 'playing' || attemptsUsed >= unlockAt;
+
+  const toggleHint = (index: number) => {
+    const hint = hints[index];
+    if (!hint || !isHintUnlocked(hint.unlockAt)) return;
+    setOpenHints((prev) => ({ ...prev, [index]: !prev[index] }));
+  };
+
+  const activeHints = hints.filter(
+    (hint, idx) => isHintUnlocked(hint.unlockAt) && Boolean(openHints[idx])
+  );
 
   return (
     <div className="space-y-6">
@@ -320,22 +331,39 @@ export function ClassicMode({
             </span>
             {hints.map((hint, idx) => {
               const Icon = hint.icon;
-              const isOpen = Boolean(openHints[idx]);
+              const unlocked = isHintUnlocked(hint.unlockAt);
+              const remaining = Math.max(0, hint.unlockAt - attemptsUsed);
+              const isOpen = unlocked && Boolean(openHints[idx]);
+              const label = unlocked
+                ? hint.label
+                : `${hint.label} (${t.classic.unlocksIn} ${remaining})`;
               return (
                 <button
                   key={hint.key}
                   type="button"
+                  disabled={!unlocked}
                   onClick={() => toggleHint(idx)}
-                  aria-pressed={isOpen}
-                  aria-label={hint.label}
-                  title={hint.label}
-                  className={`retro-btn w-10 h-10 inline-flex items-center justify-center rounded-md cursor-pointer transition-colors ${
-                    isOpen
-                      ? 'bg-[#f4a216] text-[#1c1b18]'
-                      : 'bg-[var(--bg-card-alt)] text-[var(--ink)] hover:bg-[var(--bg-hover-row)]'
+                  aria-pressed={unlocked ? isOpen : undefined}
+                  aria-label={label}
+                  title={label}
+                  className={`retro-btn h-10 inline-flex items-center justify-center gap-1 rounded-md transition-colors ${
+                    !unlocked
+                      ? 'px-2.5 bg-[var(--bg-card-alt)] text-[var(--ink-subtle)] opacity-70 cursor-not-allowed'
+                      : isOpen
+                        ? 'w-10 bg-[#f4a216] text-[#1c1b18] cursor-pointer'
+                        : 'w-10 bg-[var(--bg-card-alt)] text-[var(--ink)] hover:bg-[var(--bg-hover-row)] cursor-pointer'
                   }`}
                 >
-                  <Icon className="h-4 w-4" aria-hidden="true" />
+                  {unlocked ? (
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  ) : (
+                    <>
+                      <Lock className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <span className="text-[11px] font-mono font-bold tabular-nums">
+                        {remaining}
+                      </span>
+                    </>
+                  )}
                 </button>
               );
             })}
