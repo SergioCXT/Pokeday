@@ -70,7 +70,7 @@ export function TriviaMode({
 
   const handleShare = async () => {
     const marks = questions.map((q, i) => (answers[i] === q.correctIndex ? '🟩' : '🟥')).join('');
-    const text = `POKEDAY #${dayNumber} · ${t.nav.trivia} ${score}/${questions.length}\n${marks}`;
+    const text = `POKEDLE #${dayNumber} · ${t.nav.trivia} ${score}/${questions.length}\n${marks}`;
     try {
       await navigator.clipboard.writeText(text);
       onNotify(t.common.copied);

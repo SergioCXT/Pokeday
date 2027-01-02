@@ -93,7 +93,7 @@ export default function App() {
   useEffect(() => {
     if (route === 'not-found') {
       const es = isSpanish(locale);
-      const title = es ? '404 — Página no encontrada | POKEDAY' : '404 — Page Not Found | POKEDAY';
+      const title = es ? '404 — Página no encontrada | POKEDLE' : '404 — Page Not Found | POKEDLE';
       const description = es
         ? 'La página solicitada no existe. Vuelve al quiz diario de Pokémon.'
         : 'The requested page could not be found. Return to the daily Pokémon quiz.';
@@ -422,7 +422,17 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
       />
 
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-7 sm:py-9">
+      <div className="flex-1 w-full max-w-[1560px] mx-auto px-4 sm:px-6 flex justify-center items-start gap-5">
+        <aside className="hidden min-[1500px]:block w-[160px] shrink-0 sticky top-24 pt-7">
+          <AdSlot
+            key={`sidebar-left-${route === 'home' ? `home-${activeMode}` : route}`}
+            variant="sidebar"
+            side="left"
+            consent={adConsent}
+          />
+        </aside>
+
+        <main className="flex-1 min-w-0 max-w-6xl w-full py-7 sm:py-9">
         {route === 'home' && (
           <>
             {activeMode === 'classic' && (
@@ -528,7 +538,17 @@ export default function App() {
         )}
 
         {route === 'not-found' && <NotFoundView onNavigate={navigate} />}
-      </main>
+        </main>
+
+        <aside className="hidden min-[1500px]:block w-[160px] shrink-0 sticky top-24 pt-7">
+          <AdSlot
+            key={`sidebar-right-${route === 'home' ? `home-${activeMode}` : route}`}
+            variant="sidebar"
+            side="right"
+            consent={adConsent}
+          />
+        </aside>
+      </div>
 
       <footer className="border-t-[3px] border-[var(--border)] bg-[var(--bg-footer)] mt-8">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-4 text-xs text-[var(--ink-muted)] font-medium">

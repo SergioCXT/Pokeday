@@ -161,9 +161,9 @@ export const GENERATION_EDITOR_DATA: GenerationEditorial[] = [
     summaryEn:
       'Unova holds the record for the largest single-generation expansion: 156 brand-new species conceived as a fresh start to the classic journey.',
     focusEs:
-      'Al ser el bloque más grande (#0494 a #0649), practicar solo la generación 5 es una de las mejores formas de mejorar tu racha en POKEDAY y dominar sus siluetas menos conocidas.',
+      'Al ser el bloque más grande (#0494 a #0649), practicar solo la generación 5 es una de las mejores formas de mejorar tu racha en POKEDLE y dominar sus siluetas menos conocidas.',
     focusEn:
-      'As the largest block (#0494 to #0649), practicing Gen 5 alone is one of the fastest ways to boost your POKEDAY streak and master less-familiar silhouettes.',
+      'As the largest block (#0494 to #0649), practicing Gen 5 alone is one of the fastest ways to boost your POKEDLE streak and master less-familiar silhouettes.',
     curiosityEs:
       'Sus iniciales y varias familias evolutivas destacan por diseños inspirados en distintas culturas globales y entornos urbanos.',
     curiosityEn:
@@ -307,7 +307,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
         question: '¿Cuántos Pokémon hay actualmente en la Pokédex Nacional (generaciones 1 a 9)?',
         answer: '1.025 Pokémon.',
         explanation:
-          'Desde Bulbasaur (#0001) en Kanto hasta Pecharunt (#1025) en Paldea, las nueve generaciones suman exactamente 1.025 especies jugables en POKEDAY.',
+          'Desde Bulbasaur (#0001) en Kanto hasta Pecharunt (#1025) en Paldea, las nueve generaciones suman exactamente 1.025 especies jugables en POKEDLE.',
       },
       {
         id: 'q2',
@@ -371,7 +371,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
         question: '¿Cuál es el orden cronológico de las regiones de la generación 1 a la 9?',
         answer: 'Kanto, Johto, Hoenn, Sinnoh, Teselia, Kalos, Alola, Galar y Paldea.',
         explanation:
-          'Recordar este orden te ayuda directamente a interpretar las flechas de generación (G1–G9) en el modo Clásico de POKEDAY.',
+          'Recordar este orden te ayuda directamente a interpretar las flechas de generación (G1–G9) en el modo Clásico de POKEDLE.',
       },
       {
         id: 'q10',
@@ -392,7 +392,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
       {
         id: 'q12',
         category: 'Juego diario',
-        question: '¿Cuántos intentos tienes en el reto diario Clásico de POKEDAY?',
+        question: '¿Cuántos intentos tienes en el reto diario Clásico de POKEDLE?',
         answer: '8 intentos diarios con 3 pistas opcionales.',
         explanation:
           'Además, puedes activar el modo Práctica y filtrar cualquier generación de G1 a G9 sin alterar tu racha diaria.',
@@ -407,7 +407,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
       question: 'How many Pokémon are currently in the National Pokédex (Gen 1–9)?',
       answer: '1,025 Pokémon.',
       explanation:
-        'From Bulbasaur (#0001) in Kanto to Pecharunt (#1025) in Paldea, all nine generations are playable in POKEDAY.',
+        'From Bulbasaur (#0001) in Kanto to Pecharunt (#1025) in Paldea, all nine generations are playable in POKEDLE.',
     },
     {
       id: 'q2',
@@ -471,7 +471,7 @@ export function getQuestionsContent(locale: Locale): SeoQuestionItem[] {
       question: 'What is the chronological order of the 9 main regions?',
       answer: 'Kanto, Johto, Hoenn, Sinnoh, Unova, Kalos, Alola, Galar, and Paldea.',
       explanation:
-        'Knowing this order makes reading the G1–G9 direction arrows in POKEDAY Classic much faster.',
+        'Knowing this order makes reading the G1–G9 direction arrows in POKEDLE Classic much faster.',
     },
     {
       id: 'q10',
@@ -512,7 +512,7 @@ export function getGuidesContent(locale: Locale): {
           id: 'siluetas',
           title: 'Cómo identificar Pokémon por su silueta con más precisión',
           summary:
-            'Método práctico para leer contornos, orejas, alas y proporciones en el modo Silueta de POKEDAY sin malgastar intentos.',
+            'Método práctico para leer contornos, orejas, alas y proporciones en el modo Silueta de POKEDLE sin malgastar intentos.',
           readMinutes: 4,
           sections: [
             {
@@ -607,7 +607,7 @@ export function getGuidesContent(locale: Locale): {
         id: 'silhouettes',
         title: 'How to recognize Pokémon by silhouette more accurately',
         summary:
-          'Practical habits for reading outlines, ears, wings, and body posture in POKEDAY Silhouette mode.',
+          'Practical habits for reading outlines, ears, wings, and body posture in POKEDLE Silhouette mode.',
         readMinutes: 4,
         sections: [
           {
@@ -709,9 +709,9 @@ export function getHomeSeoContent(locale: Locale): {
   if (isSpanish(locale)) {
     return {
       eyebrow: 'Guía del juego · Generaciones 1–9',
-      heading: 'Qué es PokéDiario (POKEDAY) y cómo funciona el quiz Pokémon diario',
+      heading: 'Qué es PokéDiario (POKEDLE) y cómo funciona el quiz Pokémon diario',
       intro:
-        'PokéDiario —también conocido como POKEDAY— es un juego diario de preguntas y trivia de Pokémon gratuito en navegador que reúne las 1.025 especies oficiales desde Kanto (G1) hasta Paldea (G9). Cada medianoche se activa un nuevo reto compartido con tres modos complementarios, pistas progresivas y estadísticas guardadas en tu propio dispositivo.',
+        'PokéDiario —también conocido como POKEDLE— es un juego diario de preguntas y trivia de Pokémon gratuito en navegador que reúne las 1.025 especies oficiales desde Kanto (G1) hasta Paldea (G9). Cada medianoche se activa un nuevo reto compartido con tres modos complementarios, pistas progresivas y estadísticas guardadas en tu propio dispositivo.',
       cards: [
         {
           title: 'Cómo se juega al modo Clásico',
@@ -756,9 +756,9 @@ export function getHomeSeoContent(locale: Locale): {
 
   return {
     eyebrow: 'Field Manual · Generations 1–9',
-    heading: 'What is POKEDAY and how the daily Pokémon quiz works',
+    heading: 'What is POKEDLE and how the daily Pokémon quiz works',
     intro:
-      'POKEDAY is a free browser-based daily Pokémon quiz covering all 1,025 species from Kanto (Gen 1) through Paldea (Gen 9). Every day brings a fresh shared challenge across three game modes, progressive hints, and local streak tracking.',
+      'POKEDLE is a free browser-based daily Pokémon quiz covering all 1,025 species from Kanto (Gen 1) through Paldea (Gen 9). Every day brings a fresh shared challenge across three game modes, progressive hints, and local streak tracking.',
     cards: [
       {
         title: 'How to play Classic mode',
@@ -780,7 +780,7 @@ export function getHomeSeoContent(locale: Locale): {
     faqHeading: 'Frequently asked questions',
     faqs: [
       {
-        question: 'Is POKEDAY free and does it require an account?',
+        question: 'Is POKEDLE free and does it require an account?',
         answer: 'Yes, it is completely free to play in your browser with no sign-up. Progress is stored locally on your device via localStorage.',
       },
       {
@@ -792,7 +792,7 @@ export function getHomeSeoContent(locale: Locale): {
         answer: 'At midnight in your local timezone, unlocking a new Classic Pokémon, Silhouette target, and 5 fresh Trivia questions.',
       },
       {
-        question: 'Is POKEDAY affiliated with Nintendo or The Pokémon Company?',
+        question: 'Is POKEDLE affiliated with Nintendo or The Pokémon Company?',
         answer: 'No. This is an independent fan-made project with no affiliation to Nintendo, Game Freak, or The Pokémon Company.',
       },
     ],
@@ -808,13 +808,13 @@ export function getRouteSeoMeta(route: Exclude<RouteId, 'not-found'>, locale: Lo
   if (route === 'home') {
     return es
       ? {
-          title: 'POKEDAY (PokéDiario) | Quiz Pokémon Diario Gen 1–9',
+          title: 'POKEDLE (PokéDiario) | Quiz Pokémon Diario Gen 1–9',
           description:
             'Juega al quiz diario de Pokémon con las 1.025 especies de las generaciones 1 a 9. Adivina en modo Clásico, Silueta y Trivia diaria gratis.',
           breadcrumbs: [homeCrumb],
         }
       : {
-          title: 'POKEDAY — Daily Pokémon Quiz & Trivia (Gen 1–9)',
+          title: 'POKEDLE — Daily Pokémon Quiz & Trivia (Gen 1–9)',
           description:
             'Play the free retro daily Pokémon quiz with all 1,025 species across Generations 1–9. Guess in Classic, Silhouette, and Daily Trivia modes.',
           breadcrumbs: [homeCrumb],
@@ -921,15 +921,15 @@ export function getRouteSeoMeta(route: Exclude<RouteId, 'not-found'>, locale: Lo
   if (route === 'sobre') {
     return es
       ? {
-          title: 'Sobre POKEDAY (PokéDiario) | Proyecto Independiente',
+          title: 'Sobre POKEDLE (PokéDiario) | Proyecto Independiente',
           description:
-            'Conoce el origen de POKEDAY (PokéDiario), cómo se gestionan los datos de las 9 generaciones y nuestro compromiso como proyecto fan independiente.',
+            'Conoce el origen de POKEDLE (PokéDiario), cómo se gestionan los datos de las 9 generaciones y nuestro compromiso como proyecto fan independiente.',
           breadcrumbs: [homeCrumb, { name: 'Sobre el proyecto', path: ROUTE_PATHS.sobre }],
         }
       : {
-          title: 'About POKEDAY | Independent Fan Project',
+          title: 'About POKEDLE | Independent Fan Project',
           description:
-            'Learn how POKEDAY organizes all 9 Pokémon generations, keeps gameplay free with no sign-up, and operates as an independent fan project.',
+            'Learn how POKEDLE organizes all 9 Pokémon generations, keeps gameplay free with no sign-up, and operates as an independent fan project.',
           breadcrumbs: [homeCrumb, { name: 'About', path: ROUTE_PATHS.sobre }],
         };
   }
@@ -937,15 +937,15 @@ export function getRouteSeoMeta(route: Exclude<RouteId, 'not-found'>, locale: Lo
   if (route === 'contacto') {
     return es
       ? {
-          title: 'Contacto | POKEDAY (PokéDiario)',
+          title: 'Contacto | POKEDLE (PokéDiario)',
           description:
-            'Canal de contacto oficial para consultas, sugerencias o corrección de datos en POKEDAY (PokéDiario).',
+            'Canal de contacto oficial para consultas, sugerencias o corrección de datos en POKEDLE (PokéDiario).',
           breadcrumbs: [homeCrumb, { name: 'Contacto', path: ROUTE_PATHS.contacto }],
         }
       : {
-          title: 'Contact | POKEDAY',
+          title: 'Contact | POKEDLE',
           description:
-            'Official contact information for feedback, suggestions, or data corrections on POKEDAY.',
+            'Official contact information for feedback, suggestions, or data corrections on POKEDLE.',
           breadcrumbs: [homeCrumb, { name: 'Contact', path: ROUTE_PATHS.contacto }],
         };
   }
@@ -953,13 +953,13 @@ export function getRouteSeoMeta(route: Exclude<RouteId, 'not-found'>, locale: Lo
   // privacidad
   return es
     ? {
-        title: 'Política de Privacidad y Cookies | POKEDAY',
+        title: 'Política de Privacidad y Cookies | POKEDLE',
         description:
           'Información transparente sobre almacenamiento local, preferencias de idioma, publicidad (Adsterra) y analítica opcional con consentimiento.',
         breadcrumbs: [homeCrumb, { name: 'Privacidad', path: ROUTE_PATHS.privacidad }],
       }
     : {
-        title: 'Privacy Policy & Cookies | POKEDAY',
+        title: 'Privacy Policy & Cookies | POKEDLE',
         description:
           'Transparent details on localStorage progress, language preferences, advertising (Adsterra), and optional consent-gated analytics.',
         breadcrumbs: [homeCrumb, { name: 'Privacy', path: ROUTE_PATHS.privacidad }],

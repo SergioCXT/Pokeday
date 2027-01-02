@@ -93,7 +93,7 @@ export function SilhouetteMode({
   };
 
   const handleShare = async () => {
-    const line = `POKEDAY #${dayNumber} · ${t.nav.silhouette} ${
+    const line = `POKEDLE #${dayNumber} · ${t.nav.silhouette} ${
       activeStatus === 'won' ? activeGuessIds.length : 'X'
     }/${MAX_ATTEMPTS}`;
     const blocks = activeGuessIds.map((id) => (id === activeTarget.id ? '🟩' : '🟥')).join('');

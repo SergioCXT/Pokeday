@@ -187,7 +187,7 @@ export function buildWordleShareText(
   locale: Locale
 ): string {
   const modeName = TRANSLATIONS[locale].nav.wordle;
-  const header = `POKEDAY #${dayNumber} · ${modeName} ${won ? guesses.length : 'X'}/${maxAttempts}`;
+  const header = `POKEDLE #${dayNumber} · ${modeName} ${won ? guesses.length : 'X'}/${maxAttempts}`;
   const rows = guesses.map((g) =>
     evaluateWordleGuess(g, targetWord)
       .map((s) => (s === 'correct' ? '🟩' : s === 'present' ? '🟨' : '⬛'))
@@ -412,7 +412,7 @@ export function buildClassicShareText(
   locale: Locale
 ): string {
   const modeName = TRANSLATIONS[locale].nav.classic;
-  const header = `POKEDAY #${dayNumber} · ${modeName} ${won ? comparisons.length : 'X'}/${maxAttempts}`;
+  const header = `POKEDLE #${dayNumber} · ${modeName} ${won ? comparisons.length : 'X'}/${maxAttempts}`;
   const cell = (status: MatchStatus, dir?: Direction): string => {
     if (status === 'exact') return '🟩';
     if (status === 'partial') return '🟨';
@@ -443,7 +443,7 @@ export function buildFullDailyShareText(
   wordleText?: { attempts: number; won: boolean; max: number }
 ): string {
   const nav = TRANSLATIONS[locale].nav;
-  const lines = [`POKEDAY #${dayNumber}`];
+  const lines = [`POKEDLE #${dayNumber}`];
   if (classicText) {
     lines.push(`${nav.classic}: ${classicText.won ? classicText.attempts : 'X'}/${classicText.max}`);
   }

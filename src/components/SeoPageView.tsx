@@ -469,12 +469,12 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
       {route === 'sobre' && (
         <section className="retro-card rounded-md p-6 sm:p-8 space-y-4 max-w-3xl">
           <h1 className="text-2xl sm:text-3xl font-bold text-[var(--ink)]">
-            {es ? 'Sobre POKEDAY (PokéDiario)' : 'About POKEDAY'}
+            {es ? 'Sobre POKEDLE (PokéDiario)' : 'About POKEDLE'}
           </h1>
           <p className="text-[15px] text-[var(--ink-muted)] leading-relaxed">
             {es
-              ? 'POKEDAY (conocido también en español como PokéDiario) nació para ofrecer un reto diario rápido, limpio y nostálgico inspirado en las enciclopedias portátiles de finales de los años noventa.'
-              : 'POKEDAY was built to offer a fast, uncluttered daily challenge inspired by late-1990s handheld encyclopedias.'}
+              ? 'POKEDLE (conocido también en español como PokéDiario) nació para ofrecer un reto diario rápido, limpio y nostálgico inspirado en las enciclopedias portátiles de finales de los años noventa.'
+              : 'POKEDLE was built to offer a fast, uncluttered daily challenge inspired by late-1990s handheld encyclopedias.'}
           </p>
           <p className="text-sm text-[var(--ink-muted)] leading-relaxed">
             {es
@@ -536,8 +536,8 @@ export function SeoPageView({ route, onNavigate, onPlayMode }: SeoPageViewProps)
               </h2>
               <p className="mt-1">
                 {es
-                  ? 'POKEDAY guarda tus intentos diarios, rachas, idioma, tema visual y elección de consentimiento exclusivamente en el almacenamiento local de tu navegador. No creamos cuentas de usuario.'
-                  : 'POKEDAY stores your daily guesses, streaks, language, theme preference, and consent choice solely in your browser’s localStorage. No user accounts are created.'}
+                  ? 'POKEDLE guarda tus intentos diarios, rachas, idioma, tema visual y elección de consentimiento exclusivamente en el almacenamiento local de tu navegador. No creamos cuentas de usuario.'
+                  : 'POKEDLE stores your daily guesses, streaks, language, theme preference, and consent choice solely in your browser’s localStorage. No user accounts are created.'}
               </p>
             </div>
             <div>

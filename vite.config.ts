@@ -54,7 +54,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
   const pages: StaticPageMeta[] = [
     {
       routePath: '/quiz-pokemon/',
-      title: 'Pokémon Quiz Online | Classic & Silhouette Modes — POKEDAY',
+      title: 'Pokémon Quiz Online | Classic & Silhouette Modes — POKEDLE',
       description:
         'Explore how the daily and practice Pokémon quiz works: deduce any of the 1,025 species using types, color, stage, height, and weight.',
       h1: 'Daily & Practice Pokémon Quiz (Gen 1–9)',
@@ -63,7 +63,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     },
     {
       routePath: '/trivia-pokemon/',
-      title: 'Daily Pokémon Trivia | Questions from Gen 1–9 — POKEDAY',
+      title: 'Daily Pokémon Trivia | Questions from Gen 1–9 — POKEDLE',
       description:
         'Test your Pokémon knowledge with 5 fresh daily trivia questions covering types, regions, categories, signature moves, and Pokédex stats.',
       h1: 'Daily Pokémon Trivia',
@@ -72,7 +72,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     },
     {
       routePath: '/preguntas-pokemon/',
-      title: 'Pokémon Questions & Answers | Verified Gen 1–9 Facts — POKEDAY',
+      title: 'Pokémon Questions & Answers | Verified Gen 1–9 Facts — POKEDLE',
       description:
         'Review 12 verified Pokémon questions and answers covering regions, types, Pokédex records, and Generations 1 through 9.',
       h1: 'Pokémon Questions & Verified Answers',
@@ -81,7 +81,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     },
     {
       routePath: '/guias-pokemon/',
-      title: 'Pokémon Quiz Guides | Silhouettes, Gens & Strategy — POKEDAY',
+      title: 'Pokémon Quiz Guides | Silhouettes, Gens & Strategy — POKEDLE',
       description:
         'Read practical guides on silhouette recognition, all 9 generations from Kanto to Paldea, and faster Classic deduction strategies.',
       h1: 'Pokémon Quiz Guides & Strategies',
@@ -90,25 +90,25 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     },
     {
       routePath: '/sobre/',
-      title: 'About POKEDAY | Independent Fan Project',
+      title: 'About POKEDLE | Independent Fan Project',
       description:
-        'Learn how POKEDAY organizes all 9 Pokémon generations, keeps gameplay free with no sign-up, and operates as an independent fan project.',
-      h1: 'About POKEDAY (PokéDiario)',
-      body: 'POKEDAY is an unofficial, fan-made daily Pokémon quiz covering all 1,025 species across Generations 1–9 in English, Spanish, French, and Portuguese. Not affiliated with Nintendo, Game Freak, or The Pokémon Company.',
+        'Learn how POKEDLE organizes all 9 Pokémon generations, keeps gameplay free with no sign-up, and operates as an independent fan project.',
+      h1: 'About POKEDLE (PokéDiario)',
+      body: 'POKEDLE is an unofficial, fan-made daily Pokémon quiz covering all 1,025 species across Generations 1–9 in English, Spanish, French, and Portuguese. Not affiliated with Nintendo, Game Freak, or The Pokémon Company.',
       breadcrumbs: [homeCrumb, {name: 'About', path: '/sobre/'}],
     },
     {
       routePath: '/contacto/',
-      title: 'Contact | POKEDAY',
+      title: 'Contact | POKEDLE',
       description:
-        'Official contact information for feedback, suggestions, or data corrections on POKEDAY.',
-      h1: 'Contact POKEDAY',
+        'Official contact information for feedback, suggestions, or data corrections on POKEDLE.',
+      h1: 'Contact POKEDLE',
       body: 'Reach out to report Pokédex data corrections, suggest trivia questions, or share feedback about the daily quiz.',
       breadcrumbs: [homeCrumb, {name: 'Contact', path: '/contacto/'}],
     },
     {
       routePath: '/privacidad/',
-      title: 'Privacy Policy & Cookies | POKEDAY',
+      title: 'Privacy Policy & Cookies | POKEDLE',
       description:
         'Transparent details on localStorage progress, language preferences, advertising (Adsterra), and optional consent-gated analytics.',
       h1: 'Privacy Policy & Cookies',
@@ -117,7 +117,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     },
     {
       routePath: '/404.html',
-      title: '404 — Page Not Found | POKEDAY',
+      title: '404 — Page Not Found | POKEDLE',
       description: 'The requested page could not be found. Return to the daily Pokémon quiz.',
       h1: '404 — Page Not Found',
       body: 'The requested Pokédex page does not exist. Return to the home page to play the daily Pokémon quiz.',
@@ -133,7 +133,7 @@ function buildStaticPages(rootDir: string, siteUrl: string): StaticPageMeta[] {
     const routePath = `/generacion-${gen}/`;
     pages.push({
       routePath,
-      title: `Pokémon Generation ${gen} (${info.name}) | Quiz & Stats — POKEDAY`,
+      title: `Pokémon Generation ${gen} (${info.name}) | Quiz & Stats — POKEDLE`,
       description: `Explore all ${count} Pokémon in Generation ${gen} (${info.name}, ${info.year}): top types, size records, and one-click Practice mode.`,
       h1: `${info.name} Pokémon (Generation ${gen})`,
       body: `Generation ${gen} (${info.name}, released in ${info.year}) introduced ${count} Pokémon to the National Pokédex. Review regional highlights, records, and jump directly into focused Practice mode.`,
@@ -285,7 +285,7 @@ export default defineConfig(() => {
       <div style="max-width:760px;margin:24px auto;padding:20px;font-family:system-ui,sans-serif;line-height:1.6;color:#1c1b18;">
         <h1>${escapeHtml(page.h1)}</h1>
         <p>${escapeHtml(page.body)}</p>
-        <p><a href="/">Back to POKEDAY Daily Pokémon Quiz</a> · <a href="/guias-pokemon/">Guides</a> · <a href="/preguntas-pokemon/">Q&amp;A</a></p>
+        <p><a href="/">Back to POKEDLE Daily Pokémon Quiz</a> · <a href="/guias-pokemon/">Guides</a> · <a href="/preguntas-pokemon/">Q&amp;A</a></p>
       </div>
     </noscript>`.replaceAll('<a href="/', `<a href="${base}`);
             html = html.replace(/<noscript>[\s\S]*?<\/noscript>/, noscriptBlock);

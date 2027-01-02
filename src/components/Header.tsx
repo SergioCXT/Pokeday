@@ -39,7 +39,7 @@ export function Header({ activeMode, onSelectMode, onOpenHelp, theme, onToggleTh
             textShadow: '2px 2px 0px #1c1b18',
           }}
         >
-          POKEDAY
+          POKEDLE
         </a>
 
         {/* Zone 2: 5 concise single-line nav links */}

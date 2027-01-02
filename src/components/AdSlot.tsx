@@ -9,12 +9,14 @@ import {
 import { useI18n } from '../i18n/I18nContext';
 
 interface AdSlotProps {
-  variant: 'footer' | 'result';
+  variant: 'footer' | 'result' | 'sidebar';
+  side?: 'left' | 'right';
   consent: AdConsentState;
   className?: string;
 }
 
-const BANNER_728_SRCDOC = `<!doctype html>
+function buildBannerSrcDoc(key: string, scriptSrc: string, width: number, height: number): string {
+  return `<!doctype html>
 <html>
   <head>
     <meta charset="utf-8" />
@@ -23,16 +25,24 @@ const BANNER_728_SRCDOC = `<!doctype html>
   <body style="margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;">
     <script>
       atOptions = {
-        'key' : '${ADSTERRA_CONFIG.banner728Key}',
+        'key' : '${key}',
         'format' : 'iframe',
-        'height' : ${ADSTERRA_CONFIG.banner728Height},
-        'width' : ${ADSTERRA_CONFIG.banner728Width},
+        'height' : ${height},
+        'width' : ${width},
         'params' : {}
       };
     </script>
-    <script data-cfasync="false" src="${ADSTERRA_CONFIG.banner728ScriptSrc}"></script>
+    <script data-cfasync="false" src="${scriptSrc}"></script>
   </body>
 </html>`;
+}
+
+const BANNER_728_SRCDOC = buildBannerSrcDoc(
+  ADSTERRA_CONFIG.banner728Key,
+  ADSTERRA_CONFIG.banner728ScriptSrc,
+  ADSTERRA_CONFIG.banner728Width,
+  ADSTERRA_CONFIG.banner728Height
+);
 
 const NATIVE_BANNER_SRCDOC = `<!doctype html>
 <html>
@@ -142,14 +152,53 @@ function AdsterraBanner728Unit() {
   );
 }
 
-export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
+function AdsterraSidebarUnit({ side }: { side: 'left' | 'right' }) {
+  const key = side === 'left' ? ADSTERRA_CONFIG.sidebarLeftKey : ADSTERRA_CONFIG.sidebarRightKey;
+  const scriptSrc =
+    side === 'left' ? ADSTERRA_CONFIG.sidebarLeftScriptSrc : ADSTERRA_CONFIG.sidebarRightScriptSrc;
+
+  if (!key || !scriptSrc) {
+    return (
+      <div className="w-[160px] h-[600px] flex flex-col items-center justify-center text-center px-3">
+        <p className="text-[11px] font-mono font-bold text-[var(--ink-muted)]">160×600</p>
+        <p className="mt-1 text-[10px] text-[var(--ink-subtle)] leading-snug">
+          Adsterra Skyscraper ({side === 'left' ? 'Left' : 'Right'})
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <iframe
+      title={`Advertisement ${side}`}
+      srcDoc={buildBannerSrcDoc(
+        key,
+        scriptSrc,
+        ADSTERRA_CONFIG.sidebarWidth,
+        ADSTERRA_CONFIG.sidebarHeight
+      )}
+      width={ADSTERRA_CONFIG.sidebarWidth}
+      height={ADSTERRA_CONFIG.sidebarHeight}
+      loading="lazy"
+      scrolling="no"
+      frameBorder={0}
+      sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
+      className="block shrink-0 border-0 bg-transparent mx-auto"
+    />
+  );
+}
+
+export function AdSlot({ variant, side = 'left', consent, className = '' }: AdSlotProps) {
   const { t } = useI18n();
   const insRef = useRef<HTMLModElement | null>(null);
   const pushedRef = useRef(false);
   const config = getAdConfig();
   const slotId = variant === 'footer' ? config.footerSlot : config.resultSlot;
   const useAdSense =
-    getActiveAdProvider() === 'adsense' && config.isConfigured && Boolean(slotId);
+    variant !== 'sidebar' &&
+    getActiveAdProvider() === 'adsense' &&
+    config.isConfigured &&
+    Boolean(slotId);
   const canRenderLive = useAdSense ? consent === 'accepted' : consent !== 'declined';
 
   useEffect(() => {
@@ -171,6 +220,19 @@ export function AdSlot({ variant, consent, className = '' }: AdSlotProps) {
 
   if (consent === 'declined') {
     return null;
+  }
+
+  if (variant === 'sidebar') {
+    return (
+      <div aria-label={t.ads.label} className={`w-[160px] ${className}`}>
+        <div className="px-1 mb-1 text-[10px] font-mono font-semibold text-[var(--ink-subtle)] text-center">
+          {t.ads.label}
+        </div>
+        <div className="w-[160px] min-h-[600px] rounded-md border-2 border-dashed border-[var(--border-dashed)] bg-[var(--bg-ad)] flex items-center justify-center overflow-hidden">
+          <AdsterraSidebarUnit side={side} />
+        </div>
+      </div>
+    );
   }
 
   const heightClass = variant === 'footer' ? 'min-h-[90px]' : 'min-h-[100px]';

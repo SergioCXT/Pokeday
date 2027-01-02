@@ -42,6 +42,22 @@ export const ADSTERRA_CONFIG = {
   banner728ScriptSrc: 'https://bauval.org/22/96f2e461e2c1daeae531901d9c338048',
   banner728Width: 728,
   banner728Height: 90,
+  sidebarWidth: 160,
+  sidebarHeight: 600,
+  sidebarLeftKey: (
+    import.meta.env.VITE_ADSTERRA_SIDEBAR_LEFT_KEY || '2fd3a47e7f22e52f91ea9f102f2dae67'
+  ).trim(),
+  sidebarLeftScriptSrc: (
+    import.meta.env.VITE_ADSTERRA_SIDEBAR_LEFT_SRC ||
+    'https://bauval.org/22/2fd3a47e7f22e52f91ea9f102f2dae67'
+  ).trim(),
+  sidebarRightKey: (
+    import.meta.env.VITE_ADSTERRA_SIDEBAR_RIGHT_KEY || '2fd3a47e7f22e52f91ea9f102f2dae67'
+  ).trim(),
+  sidebarRightScriptSrc: (
+    import.meta.env.VITE_ADSTERRA_SIDEBAR_RIGHT_SRC ||
+    'https://bauval.org/22/2fd3a47e7f22e52f91ea9f102f2dae67'
+  ).trim(),
 } as const;
 
 export function loadAdConsent(): AdConsentState {

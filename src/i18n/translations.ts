@@ -210,7 +210,7 @@ export interface Translations {
 
 export const TRANSLATIONS: Record<Locale, Translations> = {
   en: {
-    metaTitle: 'POKEDAY — Daily Pokémon Quiz (Gen 1–9)',
+    metaTitle: 'POKEDLE — Daily Pokémon Quiz (Gen 1–9)',
     metaDescription: 'Retro daily Pokémon quiz with all 1,025 Pokémon across 9 generations: Classic, Silhouette, and Daily Trivia.',
     nav: {
       classic: 'Classic',
@@ -285,7 +285,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colStage: 'STAGE',
       colHeight: 'HEIGHT',
       colWeight: 'WEIGHT',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       pokemonLabel: 'Pokémon',
     },
     silhouette: {
@@ -307,7 +307,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       zoomLabel: 'ZOOM',
       showFull: 'Full silhouette',
       enableZoom: 'Enable zoom',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
     },
     wordle: {
       title: 'PokéWordle',
@@ -338,7 +338,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       correct: 'CORRECT ANSWER',
       incorrect: 'INCORRECT ANSWER',
       questionOf: 'QUESTION',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       categories: {
         Tipos: 'Types',
         Pokédex: 'Pokédex',
@@ -384,7 +384,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     help: {
       title: 'Manual · How to play',
-      introBefore: 'POKEDAY includes all ',
+      introBefore: 'POKEDLE includes all ',
       introBold: '1,025 official Pokémon',
       introAfter: ' across 9 generations (Kanto to Paldea). Four daily challenges reset every midnight.',
       classicTitle: '01. Classic (8 attempts)',
@@ -410,7 +410,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Enabled once advertising cookies are accepted.',
       needsClient: 'Add VITE_ADSENSE_CLIENT_ID and slot IDs in your environment.',
       consentText:
-        'We use non-intrusive advertising (Adsterra) to keep POKEDAY free. You can accept or use essential cookies only.',
+        'We use non-intrusive advertising (Adsterra) to keep POKEDLE free. You can accept or use essential cookies only.',
       essentialOnly: 'Essential only',
       accept: 'Accept',
       prefsSaved: 'Preferences saved',
@@ -418,12 +418,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       disclaimer:
-        'POKEDAY · Retro Edition · 1,025 Pokémon (Gen 1–9). Unofficial fan project; Pokémon is a trademark of Nintendo, Game Freak, and Creatures Inc.',
+        'POKEDLE · Retro Edition · 1,025 Pokémon (Gen 1–9). Unofficial fan project; Pokémon is a trademark of Nintendo, Game Freak, and Creatures Inc.',
     },
   },
 
   es: {
-    metaTitle: 'POKEDAY — Quiz diario de Pokémon (Gen 1–9)',
+    metaTitle: 'POKEDLE — Quiz diario de Pokémon (Gen 1–9)',
     metaDescription: 'Quiz diario retro de Pokémon con los 1.025 Pokémon de las 9 generaciones: Clásico, Silueta y Trivia diaria.',
     nav: {
       classic: 'Clásico',
@@ -498,7 +498,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colStage: 'ETAPA',
       colHeight: 'ALTURA',
       colWeight: 'PESO',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       pokemonLabel: 'Pokémon',
     },
     silhouette: {
@@ -520,7 +520,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       zoomLabel: 'ZOOM',
       showFull: 'Silueta completa',
       enableZoom: 'Activar zoom',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
     },
     wordle: {
       title: 'PokéWordle',
@@ -551,7 +551,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       correct: 'RESPUESTA CORRECTA',
       incorrect: 'RESPUESTA INCORRECTA',
       questionOf: 'PREGUNTA',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       categories: {
         Tipos: 'Tipos',
         Pokédex: 'Pokédex',
@@ -597,7 +597,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     help: {
       title: 'Manual · Cómo jugar',
-      introBefore: 'POKEDAY incluye los ',
+      introBefore: 'POKEDLE incluye los ',
       introBold: '1.025 Pokémon oficiales',
       introAfter: ' de las 9 generaciones (Kanto a Paldea). Cada medianoche se renuevan cuatro retos diarios.',
       classicTitle: '01. Clásico (8 intentos)',
@@ -623,7 +623,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Se activará al aceptar las cookies de publicidad.',
       needsClient: 'Añade VITE_ADSENSE_CLIENT_ID y los IDs de bloque en tu entorno.',
       consentText:
-        'Usamos publicidad no intrusiva (Adsterra) para mantener POKEDAY gratuito. Puedes aceptar o usar solo cookies esenciales.',
+        'Usamos publicidad no intrusiva (Adsterra) para mantener POKEDLE gratuito. Puedes aceptar o usar solo cookies esenciales.',
       essentialOnly: 'Solo esenciales',
       accept: 'Aceptar',
       prefsSaved: 'Preferencias guardadas',
@@ -631,12 +631,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       disclaimer:
-        'POKEDAY · Edición Retro · 1.025 Pokémon (Gen 1–9). Proyecto no oficial de fans; Pokémon es marca de Nintendo, Game Freak y Creatures Inc.',
+        'POKEDLE · Edición Retro · 1.025 Pokémon (Gen 1–9). Proyecto no oficial de fans; Pokémon es marca de Nintendo, Game Freak y Creatures Inc.',
     },
   },
 
   fr: {
-    metaTitle: 'POKEDAY — Quiz Pokémon quotidien (Gén. 1–9)',
+    metaTitle: 'POKEDLE — Quiz Pokémon quotidien (Gén. 1–9)',
     metaDescription: 'Quiz Pokémon rétro quotidien avec les 1 025 Pokémon des 9 générations : Classique, Silhouette et Trivia.',
     nav: {
       classic: 'Classique',
@@ -711,7 +711,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colStage: 'STADE',
       colHeight: 'TAILLE',
       colWeight: 'POIDS',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       pokemonLabel: 'Pokémon',
     },
     silhouette: {
@@ -733,7 +733,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       zoomLabel: 'ZOOM',
       showFull: 'Silhouette entière',
       enableZoom: 'Activer le zoom',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
     },
     wordle: {
       title: 'PokéWordle',
@@ -764,7 +764,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       correct: 'BONNE RÉPONSE',
       incorrect: 'MAUVAISE RÉPONSE',
       questionOf: 'QUESTION',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       categories: {
         Tipos: 'Types',
         Pokédex: 'Pokédex',
@@ -810,7 +810,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     help: {
       title: 'Manuel · Comment jouer',
-      introBefore: 'POKEDAY inclut les ',
+      introBefore: 'POKEDLE inclut les ',
       introBold: '1 025 Pokémon officiels',
       introAfter: ' des 9 générations (de Kanto à Paldea). Quatre défis sont renouvelés chaque nuit.',
       classicTitle: '01. Classique (8 essais)',
@@ -836,7 +836,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Activé après acceptation des cookies publicitaires.',
       needsClient: 'Ajoutez VITE_ADSENSE_CLIENT_ID et les IDs de bloc.',
       consentText:
-        'Nous affichons des publicités discrètes (Adsterra) pour garder POKEDAY gratuit.',
+        'Nous affichons des publicités discrètes (Adsterra) pour garder POKEDLE gratuit.',
       essentialOnly: 'Essentiels seuls',
       accept: 'Accepter',
       prefsSaved: 'Préférences enregistrées',
@@ -844,12 +844,12 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       disclaimer:
-        'POKEDAY · Édition Rétro · 1 025 Pokémon (Gén. 1–9). Projet non officiel ; Pokémon appartient à Nintendo, Game Freak et Creatures Inc.',
+        'POKEDLE · Édition Rétro · 1 025 Pokémon (Gén. 1–9). Projet non officiel ; Pokémon appartient à Nintendo, Game Freak et Creatures Inc.',
     },
   },
 
   pt: {
-    metaTitle: 'POKEDAY — Quiz diário de Pokémon (Ger. 1–9)',
+    metaTitle: 'POKEDLE — Quiz diário de Pokémon (Ger. 1–9)',
     metaDescription: 'Quiz diário retrô de Pokémon com todos os 1.025 Pokémon das 9 gerações: Clássico, Silhueta e Trivia.',
     nav: {
       classic: 'Clássico',
@@ -924,7 +924,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       colStage: 'ESTÁGIO',
       colHeight: 'ALTURA',
       colWeight: 'PESO',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       pokemonLabel: 'Pokémon',
     },
     silhouette: {
@@ -946,7 +946,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       zoomLabel: 'ZOOM',
       showFull: 'Silhueta inteira',
       enableZoom: 'Ativar zoom',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
     },
     wordle: {
       title: 'PokéWordle',
@@ -977,7 +977,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       correct: 'RESPOSTA CORRETA',
       incorrect: 'RESPOSTA INCORRETA',
       questionOf: 'PERGUNTA',
-      shareHeader: 'POKEDAY',
+      shareHeader: 'POKEDLE',
       categories: {
         Tipos: 'Tipos',
         Pokédex: 'Pokédex',
@@ -1023,7 +1023,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     help: {
       title: 'Manual · Como jogar',
-      introBefore: 'POKEDAY inclui todos os ',
+      introBefore: 'POKEDLE inclui todos os ',
       introBold: '1.025 Pokémon oficiais',
       introAfter: ' das 9 gerações (Kanto a Paldea). Quatro desafios são renovados toda meia-noite.',
       classicTitle: '01. Clássico (8 tentativas)',
@@ -1049,7 +1049,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
       needsConsent: 'Ativado ao aceitar os cookies de publicidade.',
       needsClient: 'Adicione VITE_ADSENSE_CLIENT_ID e os IDs de bloco.',
       consentText:
-        'Usamos publicidade discreta (Adsterra) para manter o POKEDAY gratuito.',
+        'Usamos publicidade discreta (Adsterra) para manter o POKEDLE gratuito.',
       essentialOnly: 'Apenas essenciais',
       accept: 'Aceitar',
       prefsSaved: 'Preferências salvas',
@@ -1057,7 +1057,7 @@ export const TRANSLATIONS: Record<Locale, Translations> = {
     },
     footer: {
       disclaimer:
-        'POKEDAY · Edição Retrô · 1.025 Pokémon (Ger. 1–9). Projeto não oficial de fãs; Pokémon é marca da Nintendo, Game Freak e Creatures Inc.',
+        'POKEDLE · Edição Retrô · 1.025 Pokémon (Ger. 1–9). Projeto não oficial de fãs; Pokémon é marca da Nintendo, Game Freak e Creatures Inc.',
     },
   },
 };

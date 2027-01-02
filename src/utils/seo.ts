@@ -136,7 +136,7 @@ export function applyDocumentSeo(params: {
   upsertMeta('meta[property="og:title"]', 'property', 'og:title', params.title);
   upsertMeta('meta[property="og:description"]', 'property', 'og:description', params.description);
   upsertMeta('meta[property="og:url"]', 'property', 'og:url', canonical);
-  upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'POKEDAY');
+  upsertMeta('meta[property="og:site_name"]', 'property', 'og:site_name', 'POKEDLE');
   upsertMeta('meta[property="og:image"]', 'property', 'og:image', ogImage);
   upsertMeta('meta[property="og:type"]', 'property', 'og:type', params.articleHeadline ? 'article' : 'website');
 
